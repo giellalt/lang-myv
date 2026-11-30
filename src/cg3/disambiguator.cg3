@@ -473,6 +473,7 @@ LIST Ex/V = Ex/V ;#former verb
 
 
 LIST Sur = Sur ;
+LIST  Sem/Divinity =  Sem/Divinity ;
 LIST Sem/Hum = Sem/Hum ;
 LIST Sem/Sur = Sem/Sur ;
 LIST Sem/Fem = Sem/Fem ;
@@ -483,7 +484,7 @@ LIST Sem/Ant = Sem/Ant ;
 LIST sem_inanim = Sem/Inanim sem_inanim;
 LIST ANT = Sem/Ant Sem/Ant_Fem Sem/Ant_Mal ;
 LIST SUR = Sem/Sur_Mal Sem/Sur_Fem ;
-LIST Ani = Ani Sem/Kin Hum Fem Mal Sur Sem/Hum ;
+LIST Ani = Ani Sem/Kin Hum Fem Mal Sur Sem/Hum Sem/Divinity ;
 LIST Fem = Fem ;
 LIST Mal = Mal ;
 
@@ -1118,7 +1119,8 @@ SUBSTITUTE (Hom2) (*) TARGET (*) ;
 SUBSTITUTE (Hom3) (*) TARGET (*) ;
 SUBSTITUTE (Hom4) (*) TARGET (*) ;
 
-REMOVE:NoLatOrPrlWhenHum (Sem/Kin) OR (Sem/Sur) OR (Sem/Mal-Sur) OR (Sem/Mal) OR (Sem/Fem) OR (Sem/Hum) IF (0 Lat OR Prl);
+REMOVE:NoLatOrPrlOrTempWhenHum Ani IF (0 Lat OR Prl OR Temp);
+#!REMOVE:NoLatOrPrlOrTempWhenHum (Sem/Kin) OR (Sem/Sur) OR (Sem/Mal-Sur) OR (Sem/Mal) OR (Sem/Fem) OR (Sem/Hum) OR (Sem/Divinity) IF (0 Lat OR Prl OR Temp);
 #
 SUBSTITUTE (Sem/Hum) (*) TARGET (*) ;
 SUBSTITUTE (Sem/Kin) (*) TARGET (*) ;
