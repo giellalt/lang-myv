@@ -1119,8 +1119,9 @@ SUBSTITUTE (Hom2) (*) TARGET (*) ;
 SUBSTITUTE (Hom3) (*) TARGET (*) ;
 SUBSTITUTE (Hom4) (*) TARGET (*) ;
 
-REMOVE:NoLatOrPrlOrTempWhenHum Ani IF (0 Lat OR Prl OR Temp);
-#!REMOVE:NoLatOrPrlOrTempWhenHum (Sem/Kin) OR (Sem/Sur) OR (Sem/Mal-Sur) OR (Sem/Mal) OR (Sem/Fem) OR (Sem/Hum) OR (Sem/Divinity) IF (0 Lat OR Prl OR Temp);
+REMOVE:NoLatOrPrlOrTempWhenHum Lat OR Prl OR Temp IF (0 Ani) ;#!
+# Does not allow Мастораване as +Temp, but allows it as +Dial+Dat
+#REMOVE:NoLatOrPrlOrTempWhenHum (Sem/Kin) OR (Sem/Sur) OR (Sem/Mal-Sur) OR (Sem/Mal) OR (Sem/Fem) OR (Sem/Hum) OR (Sem/Divinity) IF (0 Lat OR Prl OR Temp);
 #
 SUBSTITUTE (Sem/Hum) (*) TARGET (*) ;
 SUBSTITUTE (Sem/Kin) (*) TARGET (*) ;
