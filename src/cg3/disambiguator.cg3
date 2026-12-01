@@ -356,6 +356,7 @@ LIST Inf = Inf ;
 LIST ConNeg = ConNeg ;
 LIST ConNegII = ConNegII ;
 LIST Neg = Neg ;
+LIST AIE-INITIAL = "<[аиэ].*>"ri ;#this is for а й эряви 
 LIST Emphatic = Emphatic ;
 LIST Aux = Aux ;
 LIST VINF = Inf ;
@@ -1119,6 +1120,8 @@ SUBSTITUTE (Hom2) (*) TARGET (*) ;
 SUBSTITUTE (Hom3) (*) TARGET (*) ;
 SUBSTITUTE (Hom4) (*) TARGET (*) ;
 
+SUBSTITUTE:NegY (N ABBR) (Pcle Neg) TARGET ("<й>"i) IF (-1 ("<а>"i) + (V Aux Neg)) (1 AIE-INITIAL);
+	# а й эряви
 REMOVE:NoLatOrPrlOrTempWhenHum Lat OR Prl OR Temp IF (0 Ani) ;#!
 # Does not allow Мастораване as +Temp, but allows it as +Dial+Dat
 #REMOVE:NoLatOrPrlOrTempWhenHum (Sem/Kin) OR (Sem/Sur) OR (Sem/Mal-Sur) OR (Sem/Mal) OR (Sem/Fem) OR (Sem/Hum) OR (Sem/Divinity) IF (0 Lat OR Prl OR Temp);
