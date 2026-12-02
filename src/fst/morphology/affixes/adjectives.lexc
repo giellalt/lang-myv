@@ -408,12 +408,16 @@ LEXICON A-IS-INTERR/REL-ADJ_KODAMO !! кодамо:кода
 +Rel: ADJ_KODAMO ;
 LEXICON ADJ_KODAMO !! кодамо:кода
 +Sg+Nom+Indef:мо # ;
++SP+Nom+Indef:мо CLT/COP_SG ; !CHECKME 2026-12-02
 +Pl+Nom+Indef:т # ;
++Pl+Nom+Indef+Err/Orth-double-pl:т COPULA_4_OBL_PL_NONPAST ;! кодаттадо
++Pl+Nom+Indef: COPULA_4_OBL_PL_NONPAST ;! кодатадо
++Pl+Nom+Indef+Err/Orth-double-pl:т COPULA_4_OBL_PL_PRT ;! кодатольть
 +Der+Der/MWN+N:м N_PANGO-Def-Declension ;
 +Der+Der/MWN+N:м _PANGO-Indef-Declension ;
 +Der+Der/MWN+N:мо N_KUDO-Poss-Declension-CX ;
 +Der+Der/MWN+N: NMN_DEF_PL_DECLENSION-TNE2 ; !! кодатнэ
-+Der+Der/MWN+N: NMN_DEF_PL_DECLENSION ; !! кодатне 
++Der+Der/MWN+Use/SpellNoSugg+N: NMN_DEF_PL_DECLENSION ; !! кодатне 
 
 LEXICON DET_KUDO
 !: K ;
