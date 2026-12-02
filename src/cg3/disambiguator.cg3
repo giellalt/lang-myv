@@ -2246,6 +2246,11 @@ REMOVE N IF (0 KODAMOA) (1 A OR Det OR Pron OR N);
 
 REMOVE N IF (0 KODAMOA) (-1 ("сон" Pron Pers Sg3 Nom));
        #Вана сон кодамо
+
+#2026-12-02
+#SELECT:KodamoInterrBeforeCop ("кодамо" A Sg Nom Indef) - (Rel) IF (-1 BOS OR PUNCT OR Interj) (1 ("улемс" V) OR ("ульнемс" V)) ;# This may not be what we need, since it is select.
+       #кодамо ульнесь кезэрень койнесь
+
 REMOVE:NoNIfVeFollowedByN ("ве" N Sg Nom Indef) IF (1 N);
 			  #ды ве лисьма лангстояк эзь Probably too strong
 
