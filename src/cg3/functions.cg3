@@ -2636,6 +2636,8 @@ MAP (@<OBJ) TARGET VESENOMSG IF (*-1 VFINPERSONSUBJNOTSg3 OR VFINSG3SUBJ BARRIER
 MAP (@SPRED) TARGET AJJSgNomIndef OR NOUNSgNomIndef IF (-2 @CNP OR CLB OR BOS) (-1 SUBJECTCANDIDATESG3) (1 CLB OR EOS);# from @PRED 2023_02_23
 MAP (@SPRED) TARGET AJJPlNomIndef OR NOUNPlNomIndef IF (-2 @CNP OR CLB OR BOS) (-1 SUBJECTCANDIDATEPL3 OR NOUNPlNomPxPl3 OR NOUNPlNomPxPl2 OR NOUNPlNomPxPl1 OR NOUNPlNomPxSg3 OR NOUNPlNomPxSg2 OR NOUNPlNomPxSg1) (1 CLB OR EOS OR @CNP ); # from @PRED 2023_02_23
 
+  # кодамо ульнесь кезэрень койнесь?
+
 #Inessive pred
 MAP (@SPRED) TARGET PostpInePX OR NOUNSPInePX OR PostpPrlPX OR NOUNSPPrlPX IF (*0 SUBJECTCANDIDATESG3 OR NOUNSgNomIndef BARRIER CLB OR EOS OR BOS OR CConj) (NOT *0 VFIN BARRIER CLB OR EOS OR BOS OR CConj); # from @PRED 2023_02_23
     # , сиянь шапка [прясонзо], 
@@ -2670,6 +2672,38 @@ MAP (@COPSUBJ>) TARGET ("кона" indf npl cx:nom) IF (1 GerOzj) (NOT *0 VFIN B
     # This requires a list of possible nonverbal predicate heads
 
 MAP (@COPSUBJ>) TARGET (Pron Sg Nom Indef) OR NPropSgNomIndef IF (1 VfinVsg3 OR NONVSG3) (NOT *0 VFIN BARRIER CLB OR BOS OR EOS);
+
+SET NOMINDEFPREDSG = AJJSgNomIndef OR NOUNSgNomIndef ;#! Number must be distinguished
+SET NOMINDEFPREDPL = AJJPlNomIndef OR NOUNPlNomIndef ;
+#Jorma/ClaudeSET NOMINDEFPRED = AJJSgNomIndef OR AJJPlNomIndef OR NOUNSgNomIndef OR NOUNPlNomIndef ;
+#SET COPSUBJCAND  = SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 OR PronPersNom ;
+
+
+MAP:SpredCopLSg (@SPRED) TARGET NOMINDEFPREDSG IF (1 ULEMS + ScSg3) (*2 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR EOS) ;
+    #кодамо ульнесь кезэрень койнесь
+MAP:SpredCopLPl (@SPRED) TARGET NOMINDEFPREDPL IF (1 ULEMS + ScPl3) (*2 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR EOS) ;
+    #кодат ульнесть кезэрень койнетне
+    
+MAP:SpredCopRSg (@SPRED) TARGET NOMINDEFPREDSG IF (-1 ULEMS + ScSg3) (*-2 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
+    #сон ульнесь паро ломань
+MAP:SpredCopRPl (@SPRED) TARGET NOMINDEFPREDPL IF (-1 ULEMS + ScPl3) (*-2 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
+    #сынь ульнесть паро ломанть
+    
+MAP:SpredCopRAdjSg (@SPRED) TARGET AJJSgNomIndef IF (-1 ULEMS + ScSg3) (NOT 1 N OR A) ;
+    #ульнесь кельме
+MAP:SpredCopRAdjPl (@SPRED) TARGET AJJPlNomIndef IF (-1 ULEMS + ScPl3) (NOT 1 N OR A) ;
+    #ульнесть кельмть
+
+MAP:SubjAfterSpredCopSg3 (@<SUBJ) TARGET NOUNSgNomDef
+    IF (*-1 ULEMS + ScSg3 BARRIER CLB OR BOS LINK -1 @SPRED) ;
+
+MAP:SubjAfterSpredCopPl3 (@<SUBJ) TARGET NOUNPlNomDef
+    IF (*-1 ULEMS + ScPl3 BARRIER CLB OR BOS LINK -1 @SPRED) ;
+
+# claude/jorma style does not work in non-German
+#MAP:SubjAfterSpredCop (@<SUBJ) TARGET NOUNSgNomDef OR NOUNSgNomIndef OR NOUNPlNomDef OR NOUNPlNomIndef
+#    IF (*-1 ULEMS + VFIN BARRIER CLB OR NOUNSgNomDef OR NOUNSgNomIndef LINK -1 @SPRED) ;
+
 
 MAP (@COP<SUBJ) TARGET NOUNSgNomDef OR PronInterIndefSgNom IF (NEGATE *1 NONVCENTERS BARRIER CLB OR EOS)
     		       		       (*-1 NONVCENTERS BARRIER CLB OR EOS)
