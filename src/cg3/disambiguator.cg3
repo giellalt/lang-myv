@@ -1310,6 +1310,18 @@ REMOVE:NoPlWhenSgSubj Pl IF (0 (Sg Nom PxSg1)) (0* VFINSG3SUBJNOOBJ BARRIER CLB 
 # Арась мелем молемс кудов.
 
 
+## 2026-12-03 open
+REMOVE:NoGenPxPredAfterPronCop (N Gen) + PXPERSON IF (0 (N Nom) + PXPERSON) (*-1 ("улемс" V) OR ("ульнемс" V) BARRIER CLB OR (N Nom) LINK *-1 (Pron Pers Nom) BARRIER CLB OR BOS) ;
+ # Сон ульнесь монь ялгам.
+
+REMOVE:NoGenPossessorWithoutPx3 (N Gen) + PXPERSON IF (0 (N Nom) + PXPERSON) (-1 BOS OR CLB) (1 ("улемс" V) OR ("ульнемс" V)) (NEGATE *1 (Nom PxSg3) OR (Nom PxPl3) BARRIER CLB) ;
+# Ялгам ульнесь тонавтниця. (no Px3 possessed nominal -> ялгам is the Nom subject, not a Gen possessor)
+
+REMOVE:NoGenPossessedAfterHabCop (N Gen) + PXPERSON IF (0 (Nom PxSg3) OR (Nom PxPl3)) (NOT 1 N) (*-1 ("улемс" V) OR ("ульнемс" V) BARRIER CLB LINK -1 (N Gen) OR (Pron Gen) LINK -1 BOS OR CLB) ;
+# Ялгам ульнесь тонавтницязо. (Nom in both readings: 'my friend had a teacher' / 'my friend was his teacher')
+
+## 2026-12-03 close
+
 REMOVE (Abl Def) IF (0 (Gen Def)) (1 Po);
 # ды саить эйсэнзэ ансяк валдонть пингстэ.
 
