@@ -2255,8 +2255,18 @@ MAP (@SUBJ>) TARGET PNOUNSgNom OR PronLIJASgNom IF (*1 VFINSG3SUBJ BARRIER CLB)
                                (NOT 1 PostpNoPX);
 MAP (@<SUBJ) TARGET PNOUNSgNom OR PronLIJASgNom IF (*-1 VFINSG3SUBJ BARRIER CLB);
 
-
-
+##hunk-1 open
+# 1st/2nd person pronoun as predicate of a 3rd-person copula
+MAP:PronSpredCop3Sg (@SPRED) TARGET PronPersSg1NomNoCop OR PronPersSg2NomNoCop IF (*-1 ULEMS + ScSg3 BARRIER CLB OR BOS) ;
+    #ялгам ульнесь тон
+MAP:PronSpredCop3Pl (@SPRED) TARGET PronPersPl1NomNoCop OR PronPersPl2NomNoCop IF (*-1 ULEMS + ScPl3 BARRIER CLB OR BOS) ;
+    #ялгатне ульнесть минь
+MAP:SubjCop3PronPredSg (@SUBJ>) TARGET SUBJECTCANDIDATESG3 - PronPersSg3Nom IF (*1 ULEMS + ScSg3 BARRIER CLB OR EOS LINK *1 PronPersSg1NomNoCop OR PronPersSg2NomNoCop BARRIER CLB OR EOS) ;
+    #ялгам ульнесь тон
+MAP:SubjCop3PronPredPl (@SUBJ>) TARGET SUBJECTCANDIDATEPL3 - PronPersPl3Nom IF (*1 ULEMS + ScPl3 BARRIER CLB OR EOS LINK *1 PronPersPl1NomNoCop OR PronPersPl2NomNoCop BARRIER CLB OR EOS) ;
+    #ялгатне ульнесть минь
+    
+## hunk-1 close
 
 #personal pronouns as predicates
 #cx:nom mod:ind temp:pres vsg2
@@ -2346,11 +2356,11 @@ MAP (@-FMAINV) TARGET VINF IF (*1 VFIN BARRIER CLB); # ???
 MAP (@>ADVL) TARGET ("эрьва" Det Sg Nom Indef) IF (1 ("косо") OR ("косто") OR ("ков") OR ("козонь") OR ("кува"));# эрьва косо
 
 #personal pronouns as predicates
-MAP (@SPRED) TARGET PronPersSg1NomNoCop IF (*0 SUBJECTCANDIDATESG3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
-MAP (@SPRED) TARGET PronPersSg2NomNoCop IF (*0 SUBJECTCANDIDATESG3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
+MAP:PronPrsSg1PredSubjSg3 (@SPRED) TARGET PronPersSg1NomNoCop IF (*0 SUBJECTCANDIDATESG3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
+MAP:PronPrsSg2PredSubjSg3 (@SPRED) TARGET PronPersSg2NomNoCop IF (*0 SUBJECTCANDIDATESG3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
 
-MAP (@SPRED) TARGET PronPersPl1NomNoCop IF (*0 SUBJECTCANDIDATEPL3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
-MAP (@SPRED) TARGET PronPersPl2NomNoCop IF (*0 SUBJECTCANDIDATEPL3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
+MAP:PronPrsPl1PredSubjPl3 (@SPRED) TARGET PronPersPl1NomNoCop IF (*0 SUBJECTCANDIDATEPL3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
+MAP:PronPrsPl2PredSubjPl3 (@SPRED) TARGET PronPersPl2NomNoCop IF (*0 SUBJECTCANDIDATEPL3 BARRIER CLB OR EOS OR BOS); # from @PRED 2023_02_23
 
 MAP (@SPRED) TARGET (neg:ARAS);#hmm, where is this not a predicate?
 # from @PRED 2023_02_23
@@ -2372,11 +2382,62 @@ MAP:quantifierQuestion (@COP<SUBJ) TARGET ("зяро" adv:quantity) OR ("лам�
 
 MAP (@SPRED) TARGET SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 OR ("мезе" pron:inter indf npl cx:nom) IF (*0 ("зяро" adv:quantity)) (NOT *0 VFIN BARRIER CLB OR BOS OR EOS);#
 
+## 2026-12-03 15:54 open
+# Genitive (possessor) predicate: definite subject + copula + Gen = 'X is/was Gen's'
+# Includes Der/MWN adjectives in Gen (превеень, сырень = 'a wise/old person's'), elided head
+# Possessive ули ('Gen has X') has no definite subject before the Gen -> @ADVL-habitive>
+LIST GenAttrA = (Der/GenAttr) ;
+SET GENPRED = Gen OR GenAttrA ;
+SET GENPREDBARRIER = CLB OR VFIN OR PronPersNom OR NOUNSgNomDef OR NOUNPlNomDef ;# A, Num, Adv may stand between copula and Gen head
+MAP:GenAppPron (@APP-Pron<) TARGET Gen - PronPersGen IF (-1 ("—") OR ("–") OR (",") LINK -1 PronPersGen) (NOT 1 N OR A) ;
+    #неть тевтне ульнесть сонзэ — Кечаень.
+MAP:GenSpredCopRSg (@SPRED) TARGET GENPRED IF (*-1 ULEMS + ScSg3 BARRIER GENPREDBARRIER LINK *-1 SUBJECTCANDIDATESG3 BARRIER CLB OR BOS) (NOT 1 N OR A OR Num OR Pron) ;
+    #Дачась ули монь. Васенце часось ульнесь алгебрань. Кудось ульнесь сыре ломанень. Кудось ульнесь сырень.
+MAP:GenSpredCopRPl (@SPRED) TARGET GENPRED IF (*-1 ULEMS + ScPl3 BARRIER GENPREDBARRIER LINK *-1 SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS) (NOT 1 N OR A OR Num OR Pron) ;
+    #Ды неть листовкатне ульнесть минек. Арсематне ульнесть превеень.
+MAP:GenSpredCopLSg (@SPRED) TARGET GENPRED IF (1 ULEMS + ScSg3) (-1 SUBJECTCANDIDATESG3) (NOT 2 N OR A OR Num) ;
+    #Фонаресь тонь ули? this kind of usage would translate best with future
+MAP:GenSpredCopLPl (@SPRED) TARGET GENPRED IF (1 ULEMS + ScPl3) (-1 SUBJECTCANDIDATEPL3) (NOT 2 N OR A OR Num) ;
+    #Ярмашкатне тонь улить? Гимназиятне кинь ульнесть?
+
+## 2026-12-03 close
+
 
 #MAP (@ADVL-habitive>) TARGET NPropGen IF (1 FINCOPULA);
-MAP (@ADVL-habitive>) TARGET NPropGen IF (1 ULEMS);
-MAP (@ADVL-habitive>) TARGET Gen IF (1 ULEMS) (NOT *0 VFIN BARRIER CLB);
+
+# Habitive (possessive) ули: the possessed nominal carries a Px agreeing with the possessor.
+#  noun possessor (3rd person) -> PxSg3/PxPl3; personal pronoun possessor -> same person/number Px
+#  Ялгам ульнесь тонавтницязо 'my friend had a teacher' vs Ялгам ульнесь тонавтниця 'my friend was a teacher'
+LIST NomPxSg1 = (Nom PxSg1) ; LIST NomPxSg2 = (Nom PxSg2) ; LIST NomPxSg3 = (Nom PxSg3) ;
+LIST NomPxPl1 = (Nom PxPl1) ; LIST NomPxPl2 = (Nom PxPl2) ; LIST NomPxPl3 = (Nom PxPl3) ;
+MAP:HabNounSg (@ADVL-habitive>) TARGET (N Sg Gen) OR (N SP Gen) OR (Pron Interr Gen) OR (Pron Gen) - PronPersGen IF (*1 ULEMS BARRIER CLB) (*1 NomPxSg3 BARRIER CLB) ;
+    #Ялгам ульнесь тонавтницязо. Кинь ули мелезэ …?
+MAP:HabNounPl (@ADVL-habitive>) TARGET (N Pl Gen) IF (*1 ULEMS BARRIER CLB) (*1 NomPxPl3 BARRIER CLB) ;
+    #Ялгатнень ульнесть тонавтницяст.
+MAP:HabPronSg1 (@ADVL-habitive>) TARGET PronPersSg1Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxSg1 BARRIER CLB) ;
+    #Монь ули ялгам. Монь вана мезем ули.
+MAP:HabPronSg2 (@ADVL-habitive>) TARGET PronPersSg2Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxSg2 BARRIER CLB) ;
+MAP:HabPronSg3 (@ADVL-habitive>) TARGET PronPersSg3Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxSg3 BARRIER CLB) ;
+MAP:HabPronPl1 (@ADVL-habitive>) TARGET PronPersPl1Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxPl1 BARRIER CLB) ;
+    #Минек улить чаво тарканок.
+MAP:HabPronPl2 (@ADVL-habitive>) TARGET PronPersPl2Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxPl2 BARRIER CLB) ;
+MAP:HabPronPl3 (@ADVL-habitive>) TARGET PronPersPl3Gen IF (*1 ULEMS BARRIER CLB) (*1 NomPxPl3 BARRIER CLB) ;
+    #Сынст ульнесть колмо тейтерест ды кавто цёраст.
+MAP:HabPronInf (@ADVL-habitive>) TARGET PronPersGen IF (1 ULEMS) (*2 (V Inf) BARRIER CLB) ;
+    #Монь ули косо эрямс. ('I have somewhere to live': the possessed is an infinitive clause)
+# The possessed nominal is the subject of habitive ули
+SET NOMPXANY = NomPxSg1 OR NomPxSg2 OR NomPxSg3 OR NomPxPl1 OR NomPxPl2 OR NomPxPl3 ;
+SET NOMPX3 = NomPxSg3 OR NomPxPl3 ;
+# Gen-or-Nom Px possessor + copula + Nom Px3: possessive ('had a teacher') or copular ('was his teacher')
+MAP:PossdOrSpred (@<SUBJ @SPRED) TARGET NOMPX3 IF (*-1 ULEMS BARRIER CLB LINK -1 (N Gen PxSg1) OR (N Gen PxSg2) OR (N Gen PxSg3) OR (N Gen PxPl1) OR (N Gen PxPl2) OR (N Gen PxPl3) LINK 0 NOMPXANY LINK -1 BOS OR CLB) (NOT 1 N) ;
+    #Ялгам ульнесь тонавтницязо.
+MAP:PossdSubjR (@<SUBJ) TARGET NOMPXANY IF (*-1 ULEMS BARRIER CLB) (*-1 @ADVL-habitive> BARRIER CLB) (NOT 1 N) ;
+    #Монь ули ялгам. Сынст ульнесть колмо тейтерест ды кавто цёраст.
+MAP:PossdSubjL (@SUBJ>) TARGET NOMPXANY IF (*1 ULEMS BARRIER CLB) (*-1 @ADVL-habitive> BARRIER CLB) ;
+    #Монь вана мезем ули.
+
     #ве авань каштомсо каша чакшозо.
+
 MAP (@ADVL-habitive>) TARGET SGGENDEF IF (NEGATE 0* ULEMS OR VFIN BARRIER CLB) (1* SPNomPxSg3 BARRIER CLB);
     #Пингенть: — Пингенть ламо пинксэнзэ, — мерсь ревизорось ды тусь.
 MAP (@<SUBJ) TARGET SPNomPxSg3 IF (NEGATE 0* ULEMS OR VFIN BARRIER CLB) (-1* SGGENDEF BARRIER CLB);
@@ -2622,8 +2683,8 @@ MAP (@<SUBJ) TARGET SUBJECTCANDIDATESG3 IF (-1* @CNP  BARRIER NPBARRIER OR CLB O
    #кабинетэсь: Сонзэ ютавтызь народной образованиянь Саранск ошонь отделэсь ды ошонь методической кабинетэсь 1977 иенть прядовомсто.
 
 ## OBJ 2025-01-01
-MAP (@OBJ>) TARGET NOUNSgNomIndef IF (*1 VSUBJCONJ BARRIER CLB OR EOS) (0* SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) (NOT 1 PostpNoPX); 
-MAP (@<OBJ) TARGET NOUNSgNomIndef IF (*-1 VSUBJCONJ BARRIER CLB OR BOS) (0* SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) (NOT 1 PostpNoPX); 
+MAP:ObjOnL (@OBJ>) TARGET NOUNSgNomIndef IF (*1 VSUBJCONJ - ULEMS BARRIER CLB OR EOS) (0* SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) (NOT 1 PostpNoPX); 
+MAP:ObjOnR (@<OBJ) TARGET NOUNSgNomIndef IF (*-1 VSUBJCONJ - ULEMS BARRIER CLB OR BOS) (0* SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) (NOT 1 PostpNoPX); 
 
 MAP (@OBJ>) TARGET VESENOMSG IF (*1 TVFiniteFIN BARRIER CLB OR EOS)
 				(NOT 1 PostpNoPX);
@@ -2678,15 +2739,20 @@ SET NOMINDEFPREDPL = AJJPlNomIndef OR NOUNPlNomIndef ;
 #Jorma/ClaudeSET NOMINDEFPRED = AJJSgNomIndef OR AJJPlNomIndef OR NOUNSgNomIndef OR NOUNPlNomIndef ;
 #SET COPSUBJCAND  = SUBJECTCANDIDATESG3 OR SUBJECTCANDIDATEPL3 OR PronPersNom ;
 
+SET SPREDBARRIER = CLB OR VFIN OR PronPersNom OR NOUNSgNomDef OR NOUNPlNomDef ;# may stand between copula and predicate: A, Gen, Num, Adv
 
 MAP:SpredCopLSg (@SPRED) TARGET NOMINDEFPREDSG IF (1 ULEMS + ScSg3) (*2 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR EOS) ;
     #кодамо ульнесь кезэрень койнесь
 MAP:SpredCopLPl (@SPRED) TARGET NOMINDEFPREDPL IF (1 ULEMS + ScPl3) (*2 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR EOS) ;
     #кодат ульнесть кезэрень койнетне
     
-MAP:SpredCopRSg (@SPRED) TARGET NOMINDEFPREDSG IF (-1 ULEMS + ScSg3) (*-2 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
+
+MAP:SpredCopRSg (@SPRED) TARGET NOMINDEFPREDSG OR NMNNomSgPX IF (*-1 ULEMS + ScSg3 BARRIER SPREDBARRIER LINK *-1 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR BOS) (NOT 1 N OR A) ;
+#MAP:SpredCopRSg (@SPRED) TARGET NOMINDEFPREDSG IF (-1 ULEMS + ScSg3) (*-2 SUBJECTCANDIDATESG3 OR PronPersSg3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
     #сон ульнесь паро ломань
-MAP:SpredCopRPl (@SPRED) TARGET NOMINDEFPREDPL IF (-1 ULEMS + ScPl3) (*-2 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
+
+MAP:SpredCopRPl (@SPRED) TARGET NOMINDEFPREDPL OR NMNNomPlPX IF (*-1 ULEMS + ScPl3 BARRIER SPREDBARRIER LINK *-1 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR BOS) (NOT 1 N OR A) ;
+#MAP:SpredCopRPl (@SPRED) TARGET NOMINDEFPREDPL IF (-1 ULEMS + ScPl3) (*-2 SUBJECTCANDIDATEPL3 OR PronPersPl3Nom BARRIER CLB OR BOS) (NOT 1 N) ;
     #сынь ульнесть паро ломанть
     
 MAP:SpredCopRAdjSg (@SPRED) TARGET AJJSgNomIndef IF (-1 ULEMS + ScSg3) (NOT 1 N OR A) ;
