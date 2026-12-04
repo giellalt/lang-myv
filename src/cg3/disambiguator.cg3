@@ -485,9 +485,10 @@ LIST Sem/Ant = Sem/Ant ;
 LIST sem_inanim = Sem/Inanim sem_inanim;
 LIST ANT = Sem/Ant Sem/Ant_Fem Sem/Ant_Mal ;
 LIST SUR = Sem/Sur_Mal Sem/Sur_Fem ;
-LIST Ani = Ani Sem/Kin Hum Fem Mal Sur Sem/Hum Sem/Divinity ;
 LIST Fem = Fem ;
 LIST Mal = Mal ;
+LIST Ani = Ani Sem/Kin Hum Fem Mal Sur Sem/Hum Sem/Divinity ;
+SET PERSONNAME = (N Prop) + ANT OR SUR OR Fem OR Mal ;
 
 LIST Obj = Obj ;
 LIST Org = Org ;
@@ -517,6 +518,7 @@ LIST SUBJECTCANDIDATEPL3 = (N Pl Nom Def) (N Pl Nom PxSg3) (N Pl Nom PxSg2) (N P
 SET OBJECTCANDIDATE = IndefObjectCandidate | NonIndefObjectCandidate ;
 
 LIST POSTPCOMPLCANDIDATE = NSPGENINDEF ;
+
 
 LIST PROPNAMESMATCHINGHIGHFREQN = "Аля" "Весь" "Сон" "Ялга"  ; #!! Proper nouns matching high frequency common nouns
 # proper nouns vs high-frequency words :
@@ -1313,6 +1315,7 @@ REMOVE:NoPlWhenSgSubj Pl IF (0 (Sg Nom PxSg1)) (0* VFINSG3SUBJNOOBJ BARRIER CLB 
 ## 2026-12-03 open
 REMOVE:NoGenPxPredAfterPronCop (N Gen) + PXPERSON IF (0 (N Nom) + PXPERSON) (*-1 ("улемс" V) OR ("ульнемс" V) BARRIER CLB OR (N Nom) LINK *-1 (Pron Pers Nom) BARRIER CLB OR BOS) ;
  # Сон ульнесь монь ялгам.
+REMOVE:NoGenPxPredBeforePronCop (N Gen) + PXPERSON IF (0 (N Nom) + PXPERSON) (1 (Pron Pers Nom) - (Sg3) - (Pl3)) (2 ("улемс" V) OR ("ульнемс" V)) ;# 2026-12-04 If ялгам тон ульнить can be ‘you were my friend's’, remove
 
 REMOVE:NoGenPossessorWithoutPx3 (N Gen) + PXPERSON IF (0 (N Nom) + PXPERSON) (-1 BOS OR CLB) (1 ("улемс" V) OR ("ульнемс" V)) (NEGATE *1 (Nom PxSg3) OR (Nom PxPl3) BARRIER CLB) ;
 # Ялгам ульнесь тонавтниця. (no Px3 possessed nominal -> ялгам is the Nom subject, not a Gen possessor)
@@ -1321,6 +1324,24 @@ REMOVE:NoGenPossessedAfterHabCop (N Gen) + PXPERSON IF (0 (Nom PxSg3) OR (Nom Px
 # Ялгам ульнесь тонавтницязо. (Nom in both readings: 'my friend had a teacher' / 'my friend was his teacher')
 
 ## 2026-12-03 close
+## 2026-12-04.d open
+LIST KEEPERDOMAIN = "веле" "ведь" "вирь" "калмо" "кардаз" "кардо" "кудо" "лисьма" "мастор" "мода" "пакся" "рав" "уезд" "юрт" ;
+SET KEEPERDOMAINGEN = KEEPERDOMAIN + (SP Gen Indef) ;
+SET KEEPERHEAD = ("кирди" N Sg Nom Indef) OR ("кандомс" Der/Y NomAg N Sg Nom Indef) ;
+REMOVE:KeeperNotVerb VFIN IF (0 KEEPERHEAD) (-1 KEEPERDOMAINGEN) (NOT -1 PERSONNAME) ;
+    #масторонь кирди, уездэнь канды
+#REMOVE:KeeperNotVerb VFIN IF (0 ("кирди" N Sg Nom Indef)) (-1 KIRDIDOMAINGEN) (NOT -1 PERSONNAME) ;
+    #Масторава масторонь кирди. Равонь кирди Равава. Кудонь кирди.
+    
+#REMOVE:NoVfinAfterGenIndef VFIN IF (0 (N Sg Nom Indef)) (-1C (N SP Gen Indef)) (NOT 0 ("улемс")) ;
+    #Масторава масторонь кирди. Видна улят уезэнь канды.
+REMOVE:LexNounOverNomAgY (Der/Y NomAg N Sg Nom Indef) IF (0 (N Sg Nom Indef) - Ex/V) ;
+    #кирди: keep "кирди" N, drop "кирдемс" Der/Y NomAg
+## 2026-12-04.d close
+## 2026-12-04.f open
+REMOVE:NoImprtBeforeVfin (V Imprt) IF (0 Adv) (*1 VFIN BARRIER CLB) ;
+    #Те бандитэсь улавсонть озадо ашти ...
+## 2026-12-04.f close
 
 REMOVE (Abl Def) IF (0 (Gen Def)) (1 Po);
 # ды саить эйсэнзэ ансяк валдонть пингстэ.
@@ -1677,6 +1698,13 @@ REMOVE:notShortDatFirst Pers IF (-1 BOS) (0 ("мон"));
 
 SELECT:Sg1DatWhenNextGenThenInf ("мон" Pron Pers Sg1 Dat Short) IF (1 (Gen)) (2 (Inf));
     #тень: кодамо тейтерь карми тень сёрмань кучнеме?
+## 2026-12-04.g open
+# Gen Indef + Der/Y agent noun + noun phrase + finite verb: the agent noun is an attribute, not the verb.
+# Must precede RemoveShortPrc, which otherwise drops every Der/Y reading that has a VFIN twin.
+REMOVE:NomAgNotVerbBesideVfin VFIN IF (0 (Der/Y NomAg N Sg Nom Indef)) (-1 (N SP Gen Indef) - Prop - (Ex/N)) (NOT -1 Pron) (1 N OR A LINK *1 VFIN BARRIER CLB OR CC) ;
+    #Сон сельмень салы ава улезэ 'she will be an eye-stealing woman'
+## 2026-12-04.g close
+
 # short participles should be written with the following noun? new orthographic practice 1993
 #REMOVE:RemoveShortPrc Der/Y (0 VFIN) ;
 REMOVE:RemoveShortPrc ShortPrsPrc (0 VFIN) ;
