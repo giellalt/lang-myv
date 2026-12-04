@@ -3756,9 +3756,6 @@ LEXICON verbs
 касовтомс+V:касовт BV_SAVTOMS  "" ;
 касокшномс+V:касокшно IV_KUNDAKSHNOMS  "" ;
 касомс+V:ка IV_KASOMS  "kasvaa" ;
-кастакшномс+V:кастакшно BV_KUNDAKSHNOMS  "" ;
-кастакшномс+V:кастакшно TV_KUNDAKSHNOMS  "" ;
-кастамс+V:каста BV_KUNDAMS  "" ;
 кастнекшнемс+V:кастнекшн BV_NEKSHNEMS  "" ;
 кастнемс+V:кастне TV_PIDEMS  "" ;
 кастнемс+v1+V:кастне BV_E2ZHNEMS  "" ;
@@ -3766,8 +3763,9 @@ LEXICON verbs
 кастовомс+V:кастов IV_JANGAVOMS  "" ;
 кастовтомс+V:кастовт BV_SAVTOMS  "" ;
 кастокшномс+V:кастокшно BV_KUNDAKSHNOMS  "" ;
-кастокшномс+V:кастокшно TV_KUNDAKSHNOMS  "" ;
+кастокшномс+V:кастакшно BV_KUNDAKSHNOMS_errorth "" ;
 кастомс+V:каст BV_SAVTOMS  "kasvattaa" ;
+кастомс+V:каста BV_CHACHTAMS_ERROR  "kasvattaa" ;
 кастявомс+V:кастяв IV_JANGAVOMS  "" ;
 кастямс+V:кастя IV_KUNDAMS  "" ;
 катардовтомс+V:катардовт BV_SAVTOMS  "" ;
@@ -12968,15 +12966,13 @@ LEXICON verbs
 чачокшномс+V:чачокшно IV_KUNDAKSHNOMS  "" ;
 чачомс+V:чач IV_KADOMS  "syntyä" ;
 чачомс+V+Err/Orth-pre1978:шач IV_KADOMS  "syntyä" ;
-чачтакшномс+V:чачтакшно TV_KUNDAKSHNOMS  "" ;
 чачтнемс+V:чачтне BV_E2ZHNEMS  "" ;
 чачтнемс+V:чачтне TV_PIDEMS  "" ;
 чачтовомс+V:чачтов IV_JANGAVOMS  "" ;
 чачтовомс+V+Err/Orth:чачтав IV_JANGAVOMS  "" ;
 чачтовтомс+V:чачтовт BV_SAVTOMS  "" ;
 чачтокшномс+V:чачтокшно BV_KUNDAKSHNOMS  "" ;
-чачтокшномс+V:чачтокшно TV_KUNDAKSHNOMS  "" ;
-чачтокшномс+V+Err/Orth:чачтакшно BV_KUNDAKSHNOMS  "" ;
+чачтокшномс+V:чачтакшно BV_KUNDAKSHNOMS_errorth  "" ;
 чачтомс+V:чачт BV_CHACHTOMS  "synnyttää" ;
 чачтомс+V:чачта BV_CHACHTAMS_ERROR  "synnyttää" ;
 чашневемс+V:чашнев IV_SAEVEMS  "" ;
