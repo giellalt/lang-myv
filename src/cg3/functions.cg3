@@ -2268,6 +2268,7 @@ MAP:SubjCop3PronPredPl (@SUBJ>) TARGET SUBJECTCANDIDATEPL3 - PronPersPl3Nom IF (
     
 ## hunk-1 close
 
+
 #personal pronouns as predicates
 #cx:nom mod:ind temp:pres vsg2
 MAP (@SUBJ>) TARGET SUBJECTCANDIDATESG3 IF (*1 PronPersSg1Nom BARRIER CLB OR EOS);
@@ -2347,8 +2348,6 @@ MAP (@<SUBJ) TARGET PronPersSg3Nom IF (*-1 VFINSG3SUBJ BARRIER CLB OR BOS);
 #MAP (@INF>) TARGET VINF IF (*1 VFIN BARRIER CLB);
 MAP (@-FMAINV) TARGET VINF IF (*-1 VFIN BARRIER CLB); # ???2022-07-31
 MAP (@-FMAINV) TARGET VINF IF (*1 VFIN BARRIER CLB); # ???
-
-
 
 
 
@@ -2769,6 +2768,33 @@ MAP:SubjAfterSpredCopPl3 (@<SUBJ) TARGET NOUNPlNomDef
 # claude/jorma style does not work in non-German
 #MAP:SubjAfterSpredCop (@<SUBJ) TARGET NOUNSgNomDef OR NOUNSgNomIndef OR NOUNPlNomDef OR NOUNPlNomIndef
 #    IF (*-1 ULEMS + VFIN BARRIER CLB OR NOUNSgNomDef OR NOUNSgNomIndef LINK -1 @SPRED) ;
+
+## 2026-12-04.a open
+# --- 1st and 2nd person analytic predication (past: ульнинь, ульнить, ульнинек, ульниде)
+# Subject is optional (pro-drop): the copula ending is the subject marker.
+# The predicate agrees in NUMBER with the copula: Sg1/Sg2 -> Sg, Pl1/Pl2 -> Pl.
+# The subject can only be a personal pronoun, so Def and Px nominals are predicates too.
+SET NOMPREDSG12 = NOMINDEFPREDSG OR NOUNSgNomDef OR NMNNomSgPX ;
+SET NOMPREDPL12 = NOMINDEFPREDPL OR NOUNPlNomDef OR NMNNomPlPX ;
+
+MAP:SpredCopRSg1 (@SPRED) TARGET NOMPREDSG12 IF (*-1 ULEMS + ScSg1 BARRIER SPREDBARRIER) (NOT 1 N OR A) ;
+    #(Мон) ульнинь (паро) тонавтниця. Мон ульнинь тонавтницясь. Мон ульнинь сонзэ ялгазо.
+MAP:SpredCopRSg2 (@SPRED) TARGET NOMPREDSG12 IF (*-1 ULEMS + ScSg2 BARRIER SPREDBARRIER) (NOT 1 N OR A) ;
+    #Тон ульнить паро ломань. Тон ульнить ялгам.
+MAP:SpredCopRPl1 (@SPRED) TARGET NOMPREDPL12 IF (*-1 ULEMS + ScPl1 BARRIER SPREDBARRIER) (NOT 1 N OR A) ;
+    #Минь ульнинек тонавтницят.
+MAP:SpredCopRPl2 (@SPRED) TARGET NOMPREDPL12 IF (*-1 ULEMS + ScPl2 BARRIER SPREDBARRIER) (NOT 1 N OR A) ;
+    #Тынь ульниде кельмть.
+MAP:SpredCopLSg1 (@SPRED) TARGET NOMPREDSG12 IF (1 ULEMS + ScSg1) (NOT -1 A OR Gen) ;
+    #Тонавтниця ульнинь.
+MAP:SpredCopLSg2 (@SPRED) TARGET NOMPREDSG12 IF (1 ULEMS + ScSg2) (NOT -1 A OR Gen) ;
+    #Кодамо ульнить?
+MAP:SpredCopLPl1 (@SPRED) TARGET NOMPREDPL12 IF (1 ULEMS + ScPl1) (NOT -1 A OR Gen) ;
+MAP:SpredCopLPl2 (@SPRED) TARGET NOMPREDPL12 IF (1 ULEMS + ScPl2) (NOT -1 A OR Gen) ;
+
+## 2026-12-04.a close
+
+
 
 
 MAP (@COP<SUBJ) TARGET NOUNSgNomDef OR PronInterIndefSgNom IF (NEGATE *1 NONVCENTERS BARRIER CLB OR EOS)
