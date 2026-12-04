@@ -1135,6 +1135,17 @@ SUBSTITUTE (Sem/Mal-Sur) (*) TARGET (*) ;
 SUBSTITUTE (Sem/Mal) (*) TARGET (*) ;
 SUBSTITUTE (Sem/Fem) (*) TARGET (*) ;
 SUBSTITUTE (Sem/Plc) (*) TARGET (*) ;
+## 2026-12-04.h open
+# Sentence-initial surname-like Nom (Ошов, Велев) vs the Lat form of a frequent noun (ош+Lat, веле+Lat):
+# the Lat noun is far more likely (106 of 109 Ошов hits in the corpus start a sentence or an utterance).
+# Only listed lexemes: Гарузов, Соколов, Буров etc. are real surnames and stay as they are.
+LIST FREQLATNOUN = "ош" "веле" "кудо" "мастор" ; #!! common nouns whose Lat form (-в) is also a surname (Ошов, Велев, Кудов, Масторов)
+SET LATNOUN = FREQLATNOUN + Lat - Prop ;
+SUBSTITUTE:SurnameVsLatNounAtStart (<W:0.0>) (<W:1.0>) TARGET (N Prop Sg Nom Indef) IF (0 LATNOUN) (-1 BOS) (NOT 1 (N Prop)) ;
+SUBSTITUTE:SurnameVsLatNounAfterDash (<W:0.0>) (<W:1.0>) TARGET (N Prop Sg Nom Indef) IF (0 LATNOUN) (-1 DASH LINK -1 BOS) (NOT 1 (N Prop)) ;
+    #— Ошов ускомась а тукшны мелезэть, язычник?   Ошов сась эрямо.   Велев велявтсь сон ацирьгадозь.
+    #Ошов Ларя велявтсь: followed by a name, so Ошов stays Prop.
+## 2026-12-04.h close
 #
 #SUBSTITUTE (IV) (*) TARGET (*) ;
 #SUBSTITUTE (TV) (*) TARGET (*) ;
