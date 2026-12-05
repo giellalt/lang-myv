@@ -1696,32 +1696,18 @@ LEXICON ne-Dem
 +Pl+Ill:%>с K ;
 
 
-!LEXICON Misc_Pronouns_Sg
-!  Misc_Pronouns_Indef ;
-!+Sg+Nom+Def:%>сь  _OSH-Tenses1_Prep-SG ;
-!+Sg+Gen+Def:%>нть K ;
-!+Sg+Def+Dat:%>нтень K ;
-!+Sg+Prl+Def:%>Г2а _KUDO-SgDet-PossPx ;
-!+Sg+Abe+Def:%>вт{оеэ}мО1 _KUDO-SgDet-PossPx ;
-!+Sg+Abl+Def:%>{дт}О1 _KUDO-SgDet-PossPx ;
-!+Sg+Tra+Def:%>кс _OSH-SgDet-PossPx ;
-!+Sg+Ine+Def:%>с{оэØ} _KUDO-SgDet-PossPx ;
-!+Sg+Ela+Def:%>ст{оэØ} _KUDO-SgDet-PossPx ;
-!+Sg+Cmpr+Def:%>шка _KUDO-SgDet-PossPx ;
-!+Sg+Tra+Def:%>V1кс _OSH-SgDet-PossPx ;
-
 LEXICON _KUDO-Misc_Pronouns_Sg
   _KUDO-Misc_Pronouns_Indef ;
 +Sg+Nom+Def:%>сь  _OSH-Tenses1_Prep-SG ;
 +Sg+Gen+Def:%>нть K ;
 +Sg+Dat+Def:%>нтень K ;
-+Sg+Prl+Def:%>Г2а _KUDO-SgDet-PossPx ;
-+Sg+Abe+Def:%>вт{оеэ}мО1 _KUDO-SgDet-PossPx ;
-+Sg+Abl+Def:%>{дт}О1 _KUDO-SgDet-PossPx ;
-+Sg+Tra+Def:%>кс _OSH-SgDet-PossPx ;
-+Sg+Ine+Def:%>с{оэØ} _KUDO-SgDet-PossPx ;
-+Sg+Ela+Def:%>ст{оэØ} _KUDO-SgDet-PossPx ;
-+Sg+Cmpr+Def:%>шка _KUDO-SgDet-PossPx ;
++Sg+Prl:%>Г2а _KUDO-SgDet-PossPx ;
++Sg+Abe:%>вт{оеэ}мО1 _KUDO-SgDet-PossPx ;
++Sg+Abl:%>{дт}О1 _KUDO-SgDet-PossPx ;
++Sg+Tra:%>кс _OSH-SgDet-PossPx ;
++Sg+Ine:%>с{оэØ} _KUDO-SgDet-PossPx ;
++Sg+Ela:%>ст{оэØ} _KUDO-SgDet-PossPx ;
++Sg+Cmpr:%>шка _KUDO-SgDet-PossPx ;
 
 
 !LEXICON SgDet-PossPx
@@ -1730,19 +1716,19 @@ LEXICON _KUDO-Misc_Pronouns_Sg
 
 LEXICON _OSH-SgDet-PossPx
  _OSH-PossPX1 ;
-+Sg+Def:%>нть K ; 
++Def:%>{оеэØ}нть K ; !2026-12-06
 
 LEXICON _KUDO-SgDet-PossPx
-@U.PossPx.Sg1@+PxSg1:@U.PossPx.Sg1@%>н{ЬØ}  _KAL-SecondaryDeclination ;
-@U.PossPx.Sg1@+Use/NG+Err/Orth+Dial+PxSg1:@U.PossPx.Sg1@%>м    _KAL-SecondaryDeclination ;
-@U.PossPx.Sg2@+PxSg2:@U.PossPx.Sg2@%>т{ЬØ}  _KIT-SecondaryDeclination ;
-@U.PossPx.Sg2@+Use/NG+Err/Orth+Dial+PxSg2:@U.PossPx.Sg2@%>нт{ЬØ} _KIT-SecondaryDeclination ;
-@U.PossPx.Sg3@+PxSg3:@U.PossPx.Sg3@%>нз{оэØ} _KUDO-SecondaryDeclination ;
-@U.PossPx.Pl1@+PxPl1:@U.PossPx.Pl1@%>н{оеэ}к _LAK-SecondaryDeclination ;
-@U.PossPx.Pl2@+PxPl2:@U.PossPx.Pl2@%>нк   _LAK-SecondaryDeclination ;
-@U.PossPx.Pl3@+PxPl3:@U.PossPx.Pl3@%>ст   _KIT-SecondaryDeclination ;
-@U.PossPx.Pl3@+Use/NG+Err/Orth+Dial+PxPl3:@U.PossPx.Pl3@%>нст  _KIT-SecondaryDeclination ;
-                  +Sg+Def:%>нть  K ;
+@U.PossPx.Sg1@+PxSg1+Der+Der/MWN+N:@U.PossPx.Sg1@%>н{ЬØ}  _KAL-SecondaryDeclension ;
+@U.PossPx.Sg1@+Use/NG+Err/Orth+Dial+PxSg1+Der+Der/MWN+N:@U.PossPx.Sg1@%>м    _KAL-SecondaryDeclension ;
+@U.PossPx.Sg2@+PxSg2+Der+Der/MWN+N:@U.PossPx.Sg2@%>т{ЬØ}  _KIT-SecondaryDeclension ;
+@U.PossPx.Sg2@+Use/NG+Err/Orth+Dial+PxSg2+Der+Der/MWN+N:@U.PossPx.Sg2@%>нт{ЬØ} _KIT-SecondaryDeclension ;
+@U.PossPx.Sg3@+PxSg3+Der+Der/MWN+N:@U.PossPx.Sg3@%>нз{оэØ} _KUDO-SecondaryDeclension ;
+@U.PossPx.Pl1@+PxPl1+Der+Der/MWN+N:@U.PossPx.Pl1@%>н{оеэ}к _LAK-SecondaryDeclension ;
+@U.PossPx.Pl2@+PxPl2+Der+Der/MWN+N:@U.PossPx.Pl2@%>нк   _LAK-SecondaryDeclension ;
+@U.PossPx.Pl3@+PxPl3+Der+Der/MWN+N:@U.PossPx.Pl3@%>ст   _KIT-SecondaryDeclension ;
+@U.PossPx.Pl3@+Use/NG+Err/Orth+Dial+PxPl3+Der+Der/MWN+N:@U.PossPx.Pl3@%>нст  _KIT-SecondaryDeclension ;
+ +Def:%>нть  K ;!2026-12-06
 
 !LEXICON Misc_Pronouns_Indef
 !+Sg+Nom+Indef:  Tenses1_Prep-SG ;
