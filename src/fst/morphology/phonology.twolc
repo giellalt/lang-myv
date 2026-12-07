@@ -999,7 +999,8 @@ SLoss:0 /<= [[ :* Letters ] - [ :* :с ] ] %> _ ;
 "Disallow hard dent with soft error"
 !! **@RULENAME@**
  %^HardNoDent:0 /<=  CnsDent  (HarmDummies:) _ %> т н  ;
-     [[Cns|Vows:|:Vows| ь: | й:] - HardBackNoDentShib ]  (HarmDummies:) _ %> т н  ;
+     [[Cns|Vows:|:Vows| ь: | й:] - HardBackNoDentShib ]  (HarmDummies:) _ %> [т н | н э н ь]  ;
+!+Err/Orth-njenj-in-nenj
 !+Err/Orth-stem-nodent-hard-should-be-tnje:%^HardNoDent%>тнэ
 
 "Disallow SoftRetain"
@@ -1077,7 +1078,7 @@ SLoss:0 /<= [[ :* Letters ] - [ :* :с ] ] %> _ ;
 к:к /<=
  [н|й] (ь:) (HarmDummies:) %> %{оеэØ%}: ш _ а: ; ! comparative
  [ж|ш|ч|з|с] (ь:) (HarmDummies:) %> ш _ а: ; ! comparative
- [л] (ь:) (HarmDummies:) %> %{оеэØ%}: _ с ; ! translative
+! [л] (ь:) (HarmDummies:) %> %{оеэØ%}: _ с ; ! translative
  [к|г|п|б|т|д|ж|ш|с|з|ч] (ь:) (HarmDummies:) %> _ с ; ! translative
 ! [к|г|п|б|т|д|ж|ш|с|з|ч|в] (ь:) (HarmDummies:) %> _ с ; ! translative
  
