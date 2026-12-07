@@ -1041,6 +1041,11 @@ ZERO  !!≈ * @CODE@
  @R.POS.V@ !!≈ * @CODE@ 
  @C.POS@ !!≈ * @CODE@ 
 
+ @U.DER.AN@ !!≈ * @CODE@ Derivation adjective to noun
+ @U.DER.NO@ !!≈ * @CODE@ Derivation no
+ @U.DER.VN@ !!≈ * @CODE@ Derivation verb to noun
+ @C.DER@ !!≈ * @CODE@
+
 !! Flags used with +Clt/Cop nonverbal predication
  @U.PRED.NO@ !!≈ * @CODE@ 
  @U.PRED.YES@ !!≈ * @CODE@ 
@@ -1372,8 +1377,8 @@ AdverbROOT ;
  CS_myv2x   ;
  Det_myv2x ;
  interjections ;
-@U.POS.N@ noun-deverbal  ;
-@U.POS.N@ NounRoot          ;
+@U.POS.N@@U.DER.NO@ noun-deverbal  ;
+@U.POS.N@@U.DER.NO@ NounRoot          ;
  numerals       ;
 @U.POS.NUM@ myv-numerals    ;
  PropernounRoot    ;
@@ -1418,8 +1423,11 @@ myv-numerals ;
 extra_numerals ;
 
 LEXICON COLL_NOUNS
-NounRoot ;
-noun-deverbal ;
+@U.DER.NO@ NounRoot ;
+@U.DER.NO@ noun-deverbal ;
+!
+@U.DER.VN@ VerbRoot ;
+@U.DER.AN@ AdjectiveRoot ;
 
 ! ======================================================= !
 ! These lexica are for parts of speech without morphology !
