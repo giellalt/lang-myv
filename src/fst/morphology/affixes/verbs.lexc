@@ -1273,21 +1273,21 @@ LEXICON VerbsPresPrc_1
 !2017-10-26+Act+PrsPrc+Clt/Cop+Prs+ScPl3:%>{иы}ця%>т{ЬØ} K ;
 !2021-11-21+Act+PrsPrc:%>{иы}ця # ;
 !+Der+Der/Ycja+Act+PrsPrc+Der+Der/MWN:%>{иы}ця N_KUDO ;
-+Der+Der/NomAg+N:%>{иы}ця N_KUDO ; ! can be used as determiner NomAg+Det default Der/Ycja
+@C.POS@@U.POS.N@+Der+Der/NomAg+N:@C.POS@@U.POS.N@%>{иы}ця N_KUDO ; ! can be used as determiner NomAg+Det default Der/Ycja
 ! эри ялга but эриця ялга != кулозь ялга
 
 !2021-11-21+Der+Der/Yj+Act+PrsPrc:%>{иы}й K ;
 !+Der+Der/Yj+Act+PrsPrc+Clt/Cop+Prs+ScSg3:%>{иы}й K ;
 !+Der+Der/Yj+Act+PrsPrc+Clt/Cop+Prs+ScPl3:%>{иы}й%>т{ЬØ} K ;
 !+Der+Der/Yj+Act+PrsPrc+Der+Der/MWN:%>{иы}й N_KAL ;
-+Der+Der/Yj+NomAg+N:%>{иы}й N_SODYJ ;
+@C.POS@@U.POS.N@+Der+Der/Yj+NomAg+N:@C.POS@@U.POS.N@%>{иы}й N_SODYJ ;
 +Der+Der/Yj+Act+PrsPrc:%>{иы}й N2Dem-SE ;
 
 !2021-11-21+Act+PrsPrc+Use/NG+Err/Orth:%>{иы} K ;
 !+Der+Der/Y+Act+PrsPrc+Clt/Cop+Prs+ScSg3:%>{иы} K ;
 !+Der+Der/Y+Act+PrsPrc+Clt/Cop+Prs+ScPl3:%>{иы}%>т{ЬØ} K ;
 !+Der+Der/Y+Act+PrsPrc+Der+Der/MWN:%>{иы} N_KUDO ;
-+Der+Der/Y+NomAg+Use/SpellNoSugg+N:%>{иы} N_KUDO ;
+@C.POS@@U.POS.N@+Der+Der/Y+NomAg+Use/SpellNoSugg+N:@C.POS@@U.POS.N@%>{иы} N_KUDO ;
 +Der+Der/Y+Act+PrsPrc+Use/SpellNoSugg:%>{иы} N2Dem-SE ;
 
 !+Act+PrsPrc+Der+Der/Y+A+SP+Tra+Indef:%>{иы}кс K ;
@@ -1304,7 +1304,7 @@ LEXICON Deverbals-kadoms ! kadoms
 @U.CONJ-CONNEG.YES@+Err/Orth-cons-stem+ConNeg:@U.CONJ-CONNEG.YES@ FOC-PCLE-OR-NOT ;!эряв, ульгак 
 @U.CONJ-INF.YES@ Deverbals_mutual ;
 
-@C.CONJ-INF@+Use/NG+Err/Orth+Dial/NW+Der+Der/NomAct+N:@C.CONJ-INF@%>мА1 NMN_KUDO ;
+@C.CONJ-INF@@C.POS@@U.POS.N@+Use/NG+Err/Orth+Dial/NW+Der+Der/NomAct+N:@C.CONJ-INF@@C.POS@@U.POS.N@%>мА1 NMN_KUDO ;
 
 @U.CONJ-INF.YES@@U.CX.LOC@+Use/NG+Err/Orth+Dial/SH+Inf+Loc:@U.CONJ-INF.YES@@U.CX.LOC@%>м{ое} _KUDO-Possessive-Before-K-or-K ;
 @U.CONJ-INF.YES@@U.CX.TRA@+Use/NG+Err/Orth+Dial/NW+Inf+Tra:@U.CONJ-INF.YES@@U.CX.TRA@%>м{ое}%>кс _OSH-Tenses1 ;
@@ -1316,10 +1316,10 @@ LEXICON Deverbals-kundams ! kundams
 
 
 LEXICON Deverbals_mutual
-@C.CONJ-INF@+Der+Der/NomAct+N:@C.CONJ-INF@%>{оеэØ}мА1 NMN_KUDO ;
-@C.CONJ-INF@+Use/NG+Der/Omka:@C.CONJ-INF@%>{оеэØ}мка NMN_KUDO ;
-@U.CX.NOM@+Oblig:@U.CX.NOM@%>{оеэØ}ма _KUDO-Tenses1-4Inf ;
-@U.CX.NOM@+Use/NG+Der+Der/Omka+Oblig:@U.CX.NOM@%>{оеэØ}мка _KUDO-Tenses1-4Inf ;
+@C.CONJ-INF@@C.POS@@U.POS.N@+Der+Der/NomAct+N:@C.CONJ-INF@@C.POS@@U.POS.N@%>{оеэØ}мА1 NMN_KUDO ;
+@C.CONJ-INF@@C.POS@@U.POS.N@+Use/NG+Der/Omka:@C.CONJ-INF@@C.POS@@U.POS.N@%>{оеэØ}мка NMN_KUDO ;
+@U.CX.NOM@@C.POS@@U.POS.N@+Oblig:@U.CX.NOM@@C.POS@@U.POS.N@%>{оеэØ}ма _KUDO-Tenses1-4Inf ;
+@U.CX.NOM@@C.POS@@U.POS.N@+Use/NG+Der+Der/Omka+Oblig:@U.CX.NOM@@C.POS@@U.POS.N@%>{оеэØ}мка _KUDO-Tenses1-4Inf ;
 
 @U.CX.LOC@+Inf+Loc:@U.CX.LOC@%>{оеэØ}м{ое} _KUDO-Possessive-Before-K-or-K-4Inf ;
 @U.CX.LOC@+Inf+Loc+Err/Orth-no-linking-vowel:@U.CX.LOC@%>^NoLinkVowм{ое} _KUDO-Possessive-Before-K-or-K-4Inf ;
@@ -1355,7 +1355,7 @@ LEXICON ActDemPrc
 
 LEXICON sajezj-PRC
 : SG/PL_NOM_INDEF ;
-+Der+Der/MWN+N: NMN_OSH ; ! саезтне
+@C.POS@@U.POS.N@+Der+Der/MWN+N:@C.POS@@U.POS.N@ NMN_OSH ; ! саезтне
 +Der+Der/sje+Pron:%>е N2_DEF_DECLENSION_KUDO ; !саезетне (?саезсетне)
 ! A_OSH ;
  CLT/COP4_OBL ;
