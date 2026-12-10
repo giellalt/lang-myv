@@ -86,15 +86,17 @@ GT_LEXC_L2_SRCS=\
 
 # Set this to the names of all generated lexc files, if any
 GENERATED_LEXC_SRCS=\
-		generated_files/urj-Cyrl-$(GLANG)-propernouns.lexc \
-		generated_files/mul-$(GLANG)-punctuation.lexc \
-		generated_files/mul-$(GLANG)-symbols.lexc \
-		$(srcdir)/stems/bahuvrihis.lexc         \
-		$(srcdir)/stems/Det_myv2x.lexc     \
-		$(srcdir)/stems/noun-deverbal.lexc      \
-		$(srcdir)/stems/Prc_myv2x.lexc        \
-		$(srcdir)/stems/Pcle_myv2x.lexc          \
-		$(srcdir)/stems/Pron_myv2x.lexc
+			generated_files/urj-Cyrl-$(GLANG)-propernouns.lexc \
+			generated_files/smi-$(GLANG)-digits.lexc \
+			generated_files/smi-$(GLANG)-arabic_roman_digits.lexc \
+			generated_files/mul-$(GLANG)-punctuation.lexc \
+			generated_files/mul-$(GLANG)-symbols.lexc \
+			$(srcdir)/stems/bahuvrihis.lexc         \
+			$(srcdir)/stems/Det_myv2x.lexc     \
+			$(srcdir)/stems/noun-deverbal.lexc      \
+			$(srcdir)/stems/Prc_myv2x.lexc        \
+			$(srcdir)/stems/Pcle_myv2x.lexc          \
+			$(srcdir)/stems/Pron_myv2x.lexc
 
 # change handling of shared lexical data here:
 if HAVE_SHARED_COMMON

@@ -323,8 +323,31 @@ Multichar_Symbols
  +Use/NG    !!≈ * @CODE@ * Do not generate, for isme-ped.fst and apertium
  +Use/GC           !!≈ * **@CODE@** – **only** retained in the HFST Grammar Checker disambiguation analyser
  +Use/-GC          !!≈ * **@CODE@** – **never** retained in the HFST Grammar Checker disambiguation analyser
+
++Use/PMatch
++Use/-PMatch
  +Use/TTS          !!≈ * **@CODE@** – **only** retained in the HFST Text-To-Speech disambiguation tokeniser
  +Use/-TTS         !!≈ * **@CODE@** – **never** retained in the HFST Text-To-Speech disambiguation tokeniser
+
+@P.Pmatch.Backtrack@
+
+
+@R.ErrOrth.ON@
+@D.ErrOrth.ON@
+@P.ErrOrth.ON@
+@C.ErrOrth@
+
+!!!! Flags used with numerals 2024-10-21
+@P.number.one@
+@P.number.two@ 
+@P.number.three@
+@P.number.four@
+@P.number.five@
+@P.number.six@ 
+@P.number.seven@
+@P.number.eight@
+@P.number.nine@
+@P.number.ten@ 
 
  +Err/Lex !!≈ * @CODE@ * The lemma is not an Erzya word (Depricating --+Src/F--)
 
@@ -896,7 +919,7 @@ Multichar_Symbols
 
 !! # MISC
   +Cmp/Hyph  !!≈ * @CODE@ A tag to indicate that a hyphen was used when compounding
-
++CLBfinal +Cmp/SplitR +Err/MissingSpace +Num→A +Sem/Date +Sem/ID +Sem/Year +Span
 
 !! Development tag
 +WORK  !!≈ * @CODE@ 
@@ -1389,7 +1412,8 @@ AdverbROOT ;
  Symbols     ;
  VerbRoot ;
 ! V_myv2x          ;
- 
+
+ARABICS ;
  ADPOSITION-TYPES ; !2020-04-04
  PRONOUN-TYPES ; !2019-06-06
 

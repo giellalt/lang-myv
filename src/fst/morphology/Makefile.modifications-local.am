@@ -19,7 +19,7 @@
 
 if HAVE_SHARED_URJ_CYRL
 generated_files/urj-Cyrl-$(GLANG)-propernouns.lexc: \
-	$(gt_SHARED_urj_Cyrl)/src/fst/morphology/stems/urj-Cyrl-propernouns.lexc
+		$(gt_SHARED_urj_Cyrl)/src/fst/morphology/stems/urj-Cyrl-propernouns.lexc
 	$(AM_V_at)$(MKDIR_P) generated_files
 	$(AM_V_GEN)cp -f $< $@
 else
@@ -28,5 +28,23 @@ generated_files/urj-Cyrl-$(GLANG)-propernouns.lexc:
 	$(AM_V_at)echo "Cannot find shared urj Cyrl"
 	$(AM_V_GEN)echo "! Cannot find shared urj Cyrl" > $@
 	$(AM_V_at)echo "LEXICON urj-Cyrl-$(GLANG)-$*-error" >> $@
+	$(AM_V_at)echo "0 # ;" >> $@
+endif
+
+if HAVE_SHARED_SMI
+generated_files/smi-$(GLANG)-%.lexc: \
+			$(gt_SHARED_smi)/src/fst/morphology/stems/%.lexc
+	$(AM_V_at)$(MKDIR_P) generated_files
+	$(AM_V_GEN)cp -f $< $@
+
+generated_files/smi-$(GLANG)-%.lexc: \
+			$(gt_SHARED_smi)/src/fst/morphology/stems/smi-%.lexc
+	$(AM_V_at)$(MKDIR_P) generated_files
+	$(AM_V_GEN)cp -f $< $@
+else
+generated_files/smi-$(GLANG)-%.lexc:
+	$(AM_V_at)$(MKDIR_P) generated_files
+	$(AM_C_GEN)echo "! Missing shared common data" > $@
+	$(AM_V_at)echo "LEXICON smi-$(GLANG)-$*-error" >> $@
 	$(AM_V_at)echo "0 # ;" >> $@
 endif

@@ -623,6 +623,67 @@ LEXICON vese-QNT
 : Misc_Pronouns_Pl ;
 !+Det+Attr: ENDLEX ;
 
+! These lexica are for giella-shared/smi/src/fst/digits.lexc
+LEXICON dateyearcase
++Sg+Nom: # ;
+
+LEXICON dateyearcase_nullsuff_w_dot
++Sg+Nom: MARKDOT ;
+
+LEXICON dateyearcase_fullsuff
++Sg+Gen:%-нь # ;
++Sg+Cmpr:%-шка # ;
+
+LEXICON ARABICCASES
++Arab: DIGITCASES ;
+
+LEXICON ARABICCASE   !!≈ * **@CODE@**  adds +Arab
+ +Arab:  DIGITCASE ;
+
+LEXICON ARABICCASE0   !!≈ * **@CODE@**  adds +Arab
+ +Arab:  DIGITCASE0 ;
+ +Arab+Ord:%-це NMN_KUDO ; !!≈ * **@CODE@**  no +Err tags added here. «DIGITCASE0» automatically adds an +Err/Orth pair 2025-06-27
+
+LEXICON DIGITCASE
+DIGITCASE0 ;
+DIGITCASES ;
+
+LEXICON DIGITCASE0
+      +Sg+Nom: # ;
+
+LEXICON DIGITCASES
+
+  +SP+Gen+Indef:%-нь # ;
+  +SP+Abl+Indef:%-де # ;
+  +SP+Cmp+Indef:%-шка # ;
+  +SP+Ela+Indef:%-стэ # ;!CHECKTHIS
+  +Iter:%-ксть # ;
+  +Appr+Iter:%-шкаксть # ;
+  +Sg+Dat+Def:%-нтень # ;
+  +Sg+Gen+Def:%-нть # ;
+  +Sg+Nom+Def:%-сь # ;
+  +Cmp/SplitR:%:%- ENDLEX ;
+
+LEXICON ARABICCASEORD-ERR
+ARABICCASEORD ;
+LEXICON ARABICCASEORD
++Arab+Der+Num→A+A:%>це NMN_KUDO ;
+
+
+!LEXICON ARABICCASECOLL
+!+Arab+Pl+Nom+Indef:%>-т      # ;!Is this a single word set? jaska 2025-02-10 васенцет
+!+Arab+Der+Num→A+A:%>-це NMN_KUDO ;!This is an ordinal 1975-це
+
+LEXICON ARABICCOMPOUNDS   !!≈ * **@CODE@**  ! 1-osainen
++Use/NG: NounEnd ; ! 3-
+
+LEXICON ROMNUMTAGOBL !
+# ;
+!      +Rom+Sg+Gen:n   # ; ! But here 123a 123
+
+LEXICON yeartagpl
+          +Num+Sem/Year+Pl+Nom:        # ;
+
 
 
 ! vim: set ft=xfst-lexc:
