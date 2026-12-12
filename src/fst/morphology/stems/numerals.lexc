@@ -10,251 +10,803 @@ LEXICON numerals   !!= * **@CODE@**
  +Use/Circ: ISOLATED-NUMEXP ; ! for ½ etc.                     !
 
 
+LEXICON datetag
+ +Num+Arab+Sem/Date: dateyearcase ;
 
-!!20261210!LEXICON NUM-PREFIXES   !!= * **@CODE@**
-!!20261210! §+Use/Circ:§       ARABIC ; ! §24
-!!20261210! §§+Use/Circ:§§     ARABIC ; ! §§24
-!!20261210! §% +Use/Circ:§%    ARABIC ; ! § 24
-!!20261210! §§% +Use/Circ:§§%  ARABIC ; ! §§ 24
-!!20261210! %-+Use/Circ:%- ARABIC ; ! -24
-!!20261210! %‒+Use/Circ:%‒ ARABIC ; ! -24 U+2012
-!!20261210! %–+Use/Circ:%– ARABIC ; ! -24 U+2013
-!!20261210! %—+Use/Circ:%— ARABIC ; ! -24 U+2014
-!!20261210! %―+Use/Circ:%― ARABIC ; ! -24 U+2015
-!!20261210! %++Use/Circ:%+ ARABIC ; ! <plus>24
-!!20261210! %-% +Use/Circ:%-%  ARABIC ; ! - 24
-!!20261210! %‒% +Use/Circ:%‒%  ARABIC ; ! - 24 U+2012
-!!20261210! %–% +Use/Circ:%–%  ARABIC ; ! - 24 U+2013
-!!20261210! %—% +Use/Circ:%—%  ARABIC ; ! - 24 U+2014
-!!20261210! %―% +Use/Circ:%―%  ARABIC ; ! - 24 U+2015
-!!20261210! %+% +Use/Circ:%+%  ARABIC ; ! <plus> 24
-!!20261210! %*+Use/Circ:%* ARABIC ; ! *24
-!!20261210! %$+Use/Circ:%$ ARABIC ; ! $24
-!!20261210! %€+Use/Circ:%€ ARABIC ; ! €24
-!!20261210! %<+Use/Circ:%[%<%] ARABIC ; ! <24
-!!20261210! %>+Use/Circ:%[%>%] ARABIC ; ! >24
-!!20261210! s%.+Use/Circ:s%. ARABIC ; ! s.24
+LEXICON dateyearcase_nullsuff_w_dot_tag
+ +Num+Arab+Sem/Date:  dateyearcase_nullsuff_w_dot ;
 
-!!20261210!LEXICON ARABIC   !!= * **@CODE@**
-!!20261210!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOP ;
-!!20261210!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPORD ;
-!!20261210!!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPCOLL ;
-!!20261210!!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPphone ;
+LEXICON dateyearcase_fullsuff_tag
+ +Num+Arab+Sem/Date:  dateyearcase_fullsuff ;
 
-!!20261210!LEXICON ARABICLOOP   !!= * **@CODE@**
-!!20261210! +Use/Circ: ARABIC ;
-!!20261210! %-+Use/Circ:%- ARABIC ; ! 1-2 multipart numbers
-!!20261210! %–+Use/Circ:%– ARABIC ; ! 1–2 multipart numbers
-!!20261210! %—+Use/Circ:%— ARABIC ; ! 1—2 multipart numbers
-!!20261210! %.%-+Use/Circ:%.%- ARABIC ; ! 1.-2 multipart numbers ! !
-!!20261210! %.%–+Use/Circ:%.%– ARABIC ; ! 1.–2 multipart numbers ! !
-!!20261210! %.%—+Use/Circ:%.%— ARABIC ; ! 1.—2 multipart numbers ! !
-!!20261210! %-% +Use/Circ:%-%  ARABIC ; ! 1- 2 multipart numbers
-!!20261210! %–% +Use/Circ:%–%  ARABIC ; ! 1– 2 multipart numbers
-!!20261210! %—% +Use/Circ:%—%  ARABIC ; ! 1— 2 multipart numbers
-!!20261210! % %-+Use/Circ:% %- ARABIC ; ! 1 -2 multipart numbers
-!!20261210! % %–+Use/Circ:% %– ARABIC ; ! 1 –2 multipart numbers
-!!20261210! % %—+Use/Circ:% %— ARABIC ; ! 1 —2 multipart numbers
-!!20261210! % %-% +Use/Circ:% %-%  ARABIC ; ! 1 - 2 multipart numbers
-!!20261210! % %–% +Use/Circ:% %–%  ARABIC ; ! 1 – 2 multipart numbers
-!!20261210! % %—% +Use/Circ:% %—%  ARABIC ; ! 1 — 2 multipart numbers
-!!20261210! % %-%-% +Use/Circ:% %-%-%  ARABIC ; ! 1 -- 2 multipart numbers
-!!20261210! % %–%–% +Use/Circ:% %–%–%  ARABIC ; ! 1 –– 2 multipart numbers
-!!20261210! % %—%—% +Use/Circ:% %—%—%  ARABIC ; ! 1 —— 2 multipart numbers
-!!20261210! %.+Use/Circ:%. ARABIC ;
-!!20261210! %:+Use/Circ:%: ARABIC ;
-!!20261210! %,+Use/Circ:%, ARABIC ;
-!!20261210! % +Use/Circ:%  ARABIC ; ! Allowing for "23 500".
-!!20261210!   +Use/Circ:  ARABIC ; ! Allowing for "23 500" w/nbsp (init char = alt-space)
-!!20261210! %/+Use/Circ:%/ ARABIC ; ! 24/12
-!!20261210! %/% +Use/Circ:%/%  ARABIC ; ! 24/ 12
-!!20261210! % %/+Use/Circ:% %/ ARABIC ; ! 24 /12
-!!20261210!
-!!20261210! ,%-+Num+Use/Circ:,%- # ; ! 10,-
-!!20261210! ,%-+Num+Err/Orth+Use/Circ:.%- # ; ! 10.- It is wrong, but written.
-!!20261210!
-!!20261210!  % %-+Err/Orth+Use/Circ:% %- ARABICDELIMITER; ! 1 - multipart numbers - "1 -:s"?
-!!20261210!  % %-%-+Err/Orth+Use/Circ:% %-%- ARABICDELIMITER; ! 1 -- multipart numbers
-!!20261210!  %%+Use/Circ:%%  ARABICDELIMITER ; ! 50%. It is wrong, but 75 % of us write "75%".
-!!20261210!  % %%+Use/Circ:% %%  ARABICDELIMITER ; ! the correct ones as well... 50 % etc.
-!!20261210!  ARABICDELIMITER ; ! list of number-case delimiters
 
-!!20261210!LEXICON ARABICLOOPORD   !!= * **@CODE@**
-!!20261210! +A+Ord+Use/Circ: ARABICDELIMITERORD ;
-!!20261210! < [a|b|c|d|e|f|f %  f] > ACASETAG ;
+LEXICON numclock_nospan
+! +Num+Arab+Sem/Time-clock: dateyearcase ; !foreløpig
+ +Num+Arab: dateyearcase ; !<myv> other measurements as well
 
-!!20261210!LEXICON ACASETAG   !!= * **@CODE@**  is for 1e+Num+Sg+Num:1e
-!!20261210!+Num: # ;
+LEXICON numclock
+ +Num+Arab+Sem/Time-clock+Span: dateyearcase ; !foreløpig
 
-!!20261210!LEXICON ARABICDELIMITER   !!= * **@CODE@**  blank + 3 delim, what does the lg counc prefer?
-!!20261210!! +Num:           # ; ! This is the 1984 case, ie NGA
-!!20261210!+Num+Arab+Card: DIGITAL_NUMBER ; !2023-11-12 Jaska
-!!20261210!+Adv+Arab+Iter:%-ксть K ; !2023-11-12 Jaska
-!!20261210!
-!!20261210!LEXICON ARABICDELIMITERORD   !!= * **@CODE@**
-!!20261210!:%-це         NMN_KUDO ; ! declines
+LEXICON numclockx
+ +Num+Arab+Sem/Time-clock+Span+Err/Orth: dateyearcase ;  
+
+!LEXICON ARABICCASEphone  
+! +Num+Sem/Phonenr+Sg+Nom: # ;
+! +Num+Sem/Phonenr+Sg+Acc: # ;
+
+LEXICON NUM-ARABICCASES
++Num:   ARABICCASES ;
+
+LEXICON ID-ARABIC
++Num+Arab+Sem/ID:   ENDLEX ;
++Num+Arab+Sem/ID:%:  DIGITCASE ; ! This is the 1984:s case.
+
+LEXICON ARABICLOOPORD   !!≈ * __@CODE@__ ordinals
+             +A+Arab+Ord+Attr:   MARKDOT            ; ! 16. as attr
+!           +A+Arab+Ord+Sg+Nom:   MARKDOT            ; ! 16. as pred
+! +Num+Arab+Sg+Nom#.%<sent%>:. #                  ; !for Apertium bz. 22
+         +A+Arab+Ord+Use/Circ:   ARABICDELIMITERORD ;
+
+LEXICON ACASETAG   !!≈ * __@CODE@__  is for 1e+Num+Sg+Num:1e
++Num: ARABICCASE0 ;
++Num:%: ARABICCASE ;
+
+LEXICON ARABICDELIMITER   !!≈ * __@CODE@__  blank + 3 delim, what does the lg counc prefer?
+ +Num:            ARABICCASE0      ; ! This is the 1984 case, ie NGA
+ +Num:%:          ARABICCASE       ; ! This is the 1984:s case.
+ +Num+Err/Orth:   ARABICCASE       ; ! This is the 1984s case.
+ +Num+Err/Orth:'  ARABICCASE       ; ! This is the 1984's case.
+ +Num+Err/Orth:’  ARABICCASE       ; ! optio-B07 = ’
+ +Num+Err/Orth:∑- ARABICCASE       ; ! This is the 1984-s case.
+ +Num+Err/Orth:´  ARABICCASE       ; ! This is the 1984´s case.
+ +Num+Arab:       ARABICCOMPOUNDS  ; ! 6-jáhkasaš, 
+ +Use/GC:         MEASUREMENTS     ;
+
+LEXICON ARABICDELIMITERORD   !!≈ * __@CODE@__ ordinals
+!               ARABICCASE0       ; ! This is the 1984 case, ie NGA
+           :%:  ARABICCASEORD     ; ! This is the 16:dis case.
+  +Err/Orth:.%: ARABICCASEORD     ; ! This is the 16.:dis case.
+  +Err/Orth:    ARABICCASEORD     ; ! This is the 16dis case.
+  +Err/Orth:'   ARABICCASEORD     ; ! This is the 16'dis case.
+  +Err/Orth:∑-  ARABICCASEORD     ; ! This is the 16-dis case.
+  +Err/Orth:.%: ARABICCASEORD-ERR ; ! This is the 16.:is case.
+
+LEXICON PROSENT !!≈ * __@CODE@__ % and case suffix
+!                    POSTPROSENT ; ! case suffix
+ % %%+Use/GC+Err/MissingSpace:%%   POSTPROSENT ; ! 50%. It is wrong, but 75 % of us write "75%".
+ % %%+Use/GC:% %%   POSTPROSENT ; ! 50 %. For the GC generator, so that we can suggest the correct
+ % @P.Pmatch.Loc@%%+Use/-GC:@P.Pmatch.Loc@%%  POSTPROSENT ; ! 50%. It is wrong, but 75 % of us write "75%", and we don't care outside of the grammar checker
+!         % %%+Use/-TTS:% %% POSTPROSENT ; ! the correct ones as well... 50 % etc.
+
+LEXICON POSTPROSENT !!≈ * __@CODE@__ % and case suffix
+< "@R.ErrOrth.ON@" "+Err/Orth":0 "@C.ErrOrth@" > ARABICDELIMITER ;
+   @D.ErrOrth.ON@@C.ErrOrth@                     ARABICDELIMITER ;
+
+LEXICON DECIMALCASES !! * __@CODE@__ case suffixes for decimals
++Num:  ARABICCASES  ;
+
+LEXICON MEASUREMENTS
+              NUM_MEASUREMENTS-tags ; ! when the measurement is not an abbreviation listed below
+ °            MEASUREMENTS-tags ;
+ <{ km}>      MEASUREMENTS-tags ;
+ < { m}>      MEASUREMENTS-tags ;
+ <{ dm}>      MEASUREMENTS-tags ;
+ <{ cm}>      MEASUREMENTS-tags ;
+ <{ mm}>      MEASUREMENTS-tags ;
+ < " ":0 k m > MEASUREMENTS-errtags ;
+ < " ":0   m > MEASUREMENTS-errtags ;
+ < " ":0 d m > MEASUREMENTS-errtags ;
+ < " ":0 c m > MEASUREMENTS-errtags ;
+ < " ":0 m m > MEASUREMENTS-errtags ;
+
+LEXICON NUM_MEASUREMENTS-tags
+ +Num+Arab+Sem/Measr:   # ; ! 50 m. 
+
+LEXICON MEASUREMENTS-tags
+ +N+Arab+Sem/Measr:   # ; ! 50 m. 
+
+LEXICON MEASUREMENTS-errtags
+ +N+Arab+Err/MissingSpace+Sem/Measr:    # ; ! 50m. 
+
+LEXICON ROMNUMTAG   !!≈ * __@CODE@__
+  +Num+Rom+Sg+Nom+Use/Circ:   #            ;
+!     +Num+Sg+Gen+Use/Circ:   #            ;
+!     +Num+Sg+Acc+Use/Circ:   #            ;
+!    +A+Rom+Ord+Attr+Use/Circ:. #            ; ! !III. as ordinal.
+!    +Num+Rom+Sem/ID+Use/Circ:.  #            ; ! ! Denne lager problemer for ii. og er vel egentlig ikke riktig?
+             +Num+Use/Circ:%: ROMNUMTAGOBL ;
+    +Num+Use/Circ+Err/Orth:'  ROMNUMTAGOBL ;
+    +Num+Use/Circ+Err/Orth:∑- ROMNUMTAGOBL ;
+    +Num+Use/Circ+Err/Orth:´ ROMNUMTAGOBL ;
+!                     +Num:   ROMNUMTAGOBL ;
+
+LEXICON yeartag
+ +Num+Arab+Sem/Year: dateyearcase ;
+
+LEXICON NUMTAG
++Num+Arab:  # ;
+
+
+!###
+! Divvun & Giellatekno - open source grammars for Sámi and other languages
+! Copyright © 2000-2020 The University of Tromsø
+! http://giellatekno.uit.no & http://divvun.no
+!
+! This program is free software; you can redistribute and/or modify
+! this file under the terms of the GNU General Public License as published by
+! the Free Software Foundation, either version 3 of the License, or
+! (at your option) any later version. The GNU General Public License
+! is found at http://www.gnu.org/licenses/gpl.html. It is
+! also available in the file $GTHOME/LICENSE.txt.
+!
+! Other licensing options are available upon request, please contact
+! giellatekno@uit.no or feedback@divvun.no
+
+!! !!!Arabic numerals
+!  ------------------
+
+!! Arabic numeral expressions can be classified in at least the following categories:
+!! ; general numeric expressions: 123 456,789 - note: space as thousand separator, groups of three digits
+!! ; accounting numeric expressions: 123.456,789 - note: full stop as thousands separator, groups of three digits
+!! ; numeric range expressions: 12-14 - can be dates, times, lengths, masses and other sorts of measurements
+!! ; measurements: 123 kg
+!! ; dates: 2.4.1999, 4.5., 7.8.02, 04.10.2016
+!! ; times: 12:34
+!! ; money amounts: kr 1234,56; 6.990,-
+!! ; temperature: –8°C, 256°K, 100°F
+
+!! The categories we have are:
+!! * arabic
+!! * roman
+!!
+!! Each of these can be subdivided:
+!!
+!! !!Roman
+!! * dates
+!! * general (covers years, pagination, lists, and most other uses) - should
+!!   yeares get a category of its own? so that roman numbers below 100 are
+!!   anything, whereas above we consider them years?
+!!
+!! !!Arabic
+!!
+!! * years (four digits in the range 1000-2500?)
+!! ** [[Fransa riegádii] 1182:s [[Umbrias Italias.]
+!! ** [[almmuhii čakčat] 2009 [[iežas dutkosa]
+!! * dates in various formats (we should recognise them all, and tag them):
+!! ** borgemánu 31. beaivvi.
+!! ** 31.1.
+!! ** 31.1.2018
+!! * time (in all different formats, tagged)
+!! ** 11.00
+!! * phone numbers (ideally all international formats, but at least all the nordic ones)
+!! ** 018-16 96 00 (Swedish)
+!! ** 23081200 (Norwegian)
+!! * general, in three different versions: space separated with comma decimal,
+!!   punct separated wwith comma decimal, and punct separated with full stop decimal
+!! * temperatures - subtype  of general?
+!! * fractions (nordic style): **0,99**
+!! * plain digits, possibly with thousand separators:
+!! ** 7 (miljovnna)
+!! ** 16 (jagi)
+!! ** (leat sullii) 25 000 (bargi,)
+!! * listings:
+!! ** 1) some text, 2) another text, etc
+!! ** 1. some text, 1.0 some text, 1.1 some text, etc
+!! * postal codes, format varies by country - should they be kept in language-specific lexicons?
+!! ** 751 70 (Uppsala)
+!! ** 0002 [[Oslo]
+!! ** 00100 [[Helsingfors]
+!! ** N-0106 [[Oslo] - should country codes be encoded, or handled via compounding?
+!! * biblical verses, sometimes mistyped using space or comma (or both) instead of colon
+!!   between book and verse (do we want to detect and correct these?); NB! - note similarity with times!:
+!! ** [[Kor] 5:17
+!! ** [[Gal.] 3:27–28
+!! ** [[Lukas] 1, 26-38.
+!! ** [[Joh.] 13:34
+!! ** [[Matt] 28: 18–20
+!! ** [[Apg] 2:38
+!! ** [[Mos] 1:27–28a
+!! ** [[Sál] 103, 13–17
+!! ** [[Sál] 139, 1–12.23–24
+!! ** [[Joh] 10,14:28–29
+!! ** [[Kor] 15,53–57
+!! * text section references:
+!! ** [[SvPS] 697:2,
+!!
+!! All of the above can be both simple values or ranges:@
+!! * 2007-2008 (year)
+!! * [[Gal.] 3:27–28; [[Lukas] 1, 26-38. (biblical verse)
+!! * 0-18 [[jagi.] (age, but really a plain integer range in front of a qualifying noun)
+!!
+!! Some but not all of the above can make compounds in compounding languages
+!! (obviously compounding and other morphology has to be covered in the
+!! language specific continuation lexicons):
+!! * 1800-logu (year)
+!!
+!! Some but not all of the above can inflect for case in such languages
+!! (obviously case inflection and other morphology has to be covered in the
+!! language specific continuation lexicons):
+!! * 1978:s (year)
+!! (Hornberger 1989: 289) - should be analysed as a regular year, not including the colon; this works fine using hfst-tokenise.
+!!
+!! We do NOT include measurements, instead  we analyse the measurement abbreviation separately after a general num analysis.
+!!
+!! Currency prefixes should be treated as a segment of its own, and not as part of the number. We still to consider prefixes written together with the following number, ie without space.
+!!
+!! We do not tag anything in this file, instead we just give continuation lexicons for all different types, so that both tags and possible inflections can be handled on a per language basis. The template file will give suggested tags acccording to the GiellaLT style.
+
+!! And for sure more than these. Previously everything has been more or less
+!! lumped together, but to avoid noise and to get better input for grammar
+!! checking the ARABICS section should be rewritten such that each category
+!! gets its own lexicon. That way it is easier to restrict the syntax of
+!! numerical expressions in each category.
+
+
+LEXICON NUM-PREFIXES   !!≈ !! __@CODE@__
+                       !!  This lexicon contains a number of letters and other
+                       !!  symbols found in front of digits. Their continuation
+                       !!  lexicons should probably be changed as we restructure
+                       !!  the arabic numerals.
+    §% @P.ErrOrth.ON@:§@P.ErrOrth.ON@      ARABIC ; ! §24
+   §§% @P.ErrOrth.ON@:§§@P.ErrOrth.ON@     ARABIC ; ! §§24
+  §% :§%     ARABIC ; ! § 24
+ §§% :§§%    ARABIC ; ! §§ 24
+    -:∑-     ARABIC ; ! -24
+    ‒:‒      ARABIC ; ! -24 U+2012
+    –:–      ARABIC ; ! -24 U+2013
+    —:—      ARABIC ; ! -24 U+2014
+    ―:―      ARABIC ; ! -24 U+2015
+    +:+      ARABIC ; ! <plus>24
+  -% :∑-%    ARABIC ; ! - 24
+  ‒% :‒%     ARABIC ; ! - 24 U+2012
+  –% :–%     ARABIC ; ! - 24 U+2013
+  —% :—%     ARABIC ; ! - 24 U+2014
+  ―% :―%     ARABIC ; ! - 24 U+2015
+  +% :+%     ARABIC ; ! <plus> 24
+    *:*      ARABIC ; ! *24
+    $:$      ARABIC ; ! $24
+    €:€      ARABIC ; ! €24
+   %<:[%<]   ARABIC ; ! <24
+   %>:[%>]   ARABIC ; ! >24
+   s.:s.     ARABIC ; ! s.24
+             ARABICX ; ! 3x4+Num+Err/Missingspace (should be 3 x 4)
+
+LEXICON ARABICS
+            +Use/Circ: REALARABICfirst  ; ! for the arabic numerals
+            +Use/Circ: REALARABICpunct  ; ! for the arabic numerals
+                       ARABIC           ; ! for +Sem/ID
+                       ARABICDATE       ; ! for +Sem/Date
+                       ARABICYEAR       ; ! for +Sem/Year
+                       ARABICCLOCK      ; ! for +Sem/Time-clock
+                       ARABICORD        ; ! for +Ord
+!                       ARABIC-COLL      ;
+       ARABICX          ; ! for 3x4 and its like
+
+LEXICON REALARABICfirst !!≈ * __@CODE@__ to avoid 0 as first arabic, except from only 0, or in front of comma
+< [1|2|3|4|5|6|7|8|9] > REALARABIC          ; ! 2-4 digits
+< [ 1 "@P.number.one@"
+  | 2 "@P.number.two@"
+  | 3 "@P.number.three@"
+  | 4 "@P.number.four@"
+  | 5 "@P.number.five@"
+  | 6 "@P.number.six@"
+  | 7 "@P.number.seven@"
+  | 8 "@P.number.eight@"
+  | 9 "@P.number.nine@"
+  |%0 "@P.number.ten@"]  > REALARABICDELIMITER ; ! 1 digit only
+                  %0    ARABICDELIMITER     ; ! 0 is a number
+< [1|2|3|4|5|6|7|8|9] > REALARABICfirstpart ; !first arabic in numbers like 199 878 and 199.878 (no 0)
+                  %0    REALARABICDELIMITER ; ! 0, and 0-
+                  %0    REALDECARABICdec    ; ! 0,5 and 0-5 %
+
+LEXICON REALARABICpunct !!≈ * __@CODE@__ to get number after
+    -:∑-     REALARABICfirst ; ! -24
+    ‒:‒      REALARABICfirst ; ! -24 U+2012
+    –:–      REALARABICfirst ; ! -24 U+2013
+    —:—      REALARABICfirst ; ! -24 U+2014
+    ―:―      REALARABICfirst ; ! -24 U+2015
+    +:+      REALARABICfirst ; ! <plus>24
+
+LEXICON REALARABIC   !!≈ * __@CODE@__ 1-4 arabics
+< (1|2|3|4|5|6|7|8|9|%0) (1|2|3|4|5|6|7|8|9|%0) [1 "@P.number.one@"|2 "@P.number.two@"|3 "@P.number.three@"|4 "@P.number.four@"|5 "@P.number.five@"|6 "@P.number.six@"|7 "@P.number.seven@"|8 "@P.number.eight@"|9 "@P.number.nine@"|%0  "@P.number.ten@"]  > REALARABICDELIMITER ; ! hyph, %, casesuffix
+
+LEXICON REALARABICfirstpart !!≈ * __@CODE@__ numbers like 199 878, 199.878, 199,878, 12000-13000
+< [1|2|3|4|5|6|7|8|9|%0|0] [1|2|3|4|5|6|7|8|9|%0|0]  > REALARABICsecondpart ; ! 199 878 and 199.878
+< [1|2|3|4|5|6|7|8|9|%0|0] [1|2|3|4|5|6|7|8|9|%0|0]  > REALDECARABICsecond ; ! 19912,878 and 12000-13000
+
+
+
+LEXICON REALDECARABICsecond !!≈ * __@CODE@__ 19912,878 and 12000-13000
+< [1|2|3|4|5|6|7|8|9|%0] >  REALDECARABICsecond ;  ! loop
+ REALDECARABICdec ; ! comma and hyph
+
+
+LEXICON REALDECARABICdec  !!≈ * __@CODE@__ hyph and comma
+,  REALARABICDECIM ;
+!,@P.ErrOrth.ON@:.@P.ErrOrth.ON@  REALARABICDECIM ; ! 0.6 pro correct 0,6 Kommenterte denne ut, det trenges ekstra tagg og disambiguering hvis denne skal brukes, kombinert med begrensening for høyre side av skilletegn. Denne generer Err/Orth til tall som 20.005 . Både 20.005 og 20,005 kan være korrekt.
+-:∑-  REALARABICSPAN ;
+–:∑–  REALARABICSPAN ; ! en dash
+ @P.Pmatch.Backtrack@-@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@∑-@P.Pmatch.Backtrack@ REALARABICSPAN ;
+ @P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@  REALARABICSPAN ; ! en dash
+
+LEXICON REALARABICsecondpart   !!≈ * __@CODE@__ numbers like 199 878 and 199.878
+                               !! allow 199,878 as special typo
+               < [% |%.] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > REALARABICsecondpart_cont ;
+ < [%,] "@P.ErrOrth.ON@" [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > REALARABICsecondpart_cont ;
+
+LEXICON REALARABICsecondpart_cont !!≈ * __@CODE@__ loop, to case suffix, to , or -,
+  REALARABICDELIMITER  ;
+  REALARABICsecondpart ;
+  REALDECARABICdec     ;
+
+
+LEXICON REALARABICDECIM !!≈ * __@CODE@__ loop and to % and case suffix
+< [1|2|3|4|5|6|7|8|9|%0]+ > PROSENT ; ! to %
+< [1|2|3|4|5|6|7|8|9|%0]+ > DECIMALCASES ; ! to case suffix
+
+LEXICON REALARABICSPAN !!≈ * __@CODE@__ loop and to % and case suffix
+< [1|2|3|4|5|6|7|8|9|%0]+ %+Use%/GC:0 >        MEASUREMENTS     ; ! gc needs measurements after arabic loops
+
+
+LEXICON ARABIC   !!≈ * __@CODE@__ +Sem/ID, +Ord
+< [ 1 "@P.number.one@"
+  | 2 "@P.number.two@"
+  | 3 "@P.number.three@"
+  | 4 "@P.number.four@"
+  | 5 "@P.number.five@"
+  | 6 "@P.number.six@"
+  | 7 "@P.number.seven@"
+  | 8 "@P.number.eight@"
+  | 9 "@P.number.nine@"
+  |%0 "@P.number.ten@"]  > ARABICLOOPS ; ! hyph, %, casesuffix
+
+
+LEXICON ARABICLOOPS !!≈ * __@CODE@__
+                    ARABICLOOP      ;
+!                    ARABICLOOPCOLL  ;
+  +Use/SpellNoSugg: ARABICSabcdef   ;
+!                   ARABICLOOPORD   ; !vi begrenser til tall opp til 100
+!                   ARABICLOOPphone ; !denne overgenerer
+
+
+LEXICON ARABICSabcdef !!≈ * __@CODE@__
+ < [a|b|c|d|e|f|f %  f] > ACASETAG ;
+
+
+LEXICON ARABICDATE !!≈ * __@CODE@__
+                                    ARABICDATENUM ;
+< (1|2|%0) [1|2|3|4|5|6|7|8|9   ] > ARABICDATEHYPH ; ! 17.-...
+< [1|2]                       %0  > ARABICDATEHYPH ; ! 20.-...
+< [3]      [1|                %0] > ARABICDATEHYPH ; ! 31.-...
+< (1|2|%0) [1|2|3|4|5|6|7|8|9   ] > ARABICDATENUM1 ; ! 17.3.-...
+< [1|2]                       %0  > ARABICDATENUM1 ; ! 20.4.-...
+< [3]      [1|                %0] > ARABICDATENUM1 ; ! 31.11.-...
+
+LEXICON ARABICDATENUM1
+ < %. ([1|%0]) [1|2|3|4|5|6|7|8|9|%0] > ARABICDATEHYPH ; ! 29.09.-...
+
+LEXICON ARABICDATEHYPH !!≈ * __@CODE@__
+!! This lexicon covers date range constructions: the first part of the range is pointing here,
+!! and then it continues after the hyphen to the second part.
+  .-:.∑- ARABICDATENUM ;
+   -:∑-   ARABICDATENUM ;
+  .–:.– ARABICDATENUM ; ! en dash
+   –:–   ARABICDATENUM ; ! en dash
+!! The following two lines cover the TTS use case, where we force the FST to split before and after the hyphen,
+!! to create separate analyses for each part, and with the hyphen as a separate token in between.
+!! This makes it much easier to convert the digits to text, and lay the ground for changing the case of the numbers
+!! in each part of the range.
+ .@P.Pmatch.Backtrack@-@P.Pmatch.Backtrack@+Use/TTS:.@P.Pmatch.Backtrack@∑-@P.Pmatch.Backtrack@ ARABICDATENUM ;
+ .@P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@+Use/TTS:.@P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@  ARABICDATENUM ; ! en dash
+
+LEXICON ARABICDATENUM !!≈ * __@CODE@__
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %. [%0] [1|2|3|4|5|6|7|8|9] > ARABICDATENUM2 ; !29.09
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %. [1]  [1|2|%0]            > ARABICDATENUM2 ; !29.10
+ < [3]      [1|                %0] %. [%0] [1|2|3|4|5|6|7|8|9] > ARABICDATENUM2 ; !31.09
+ < [3]      [1|                %0] %. [1]  [1|2|%0]            > ARABICDATENUM2 ; !31.10
+ <          [1|2|3|4|5|6|7|8|9   ] %.      [1|2|3|4|5|6|7|8|9] > ARABICDATENUM2 ; !9.9
+ <          [1|2|3|4|5|6|7|8|9   ] %. [1]  [1|2|%0]            > ARABICDATENUM2 ; !9.10
+ < [1|2]    [1|2|3|4|5|6|7|8|9|%0] %.      [1|2|3|4|5|6|7|8|9] > ARABICDATENUM2 ; !29.9
+ < [1|2]    [1|2|3|4|5|6|7|8|9|%0] %. [1]  [1|2|%0]            > ARABICDATENUM2 ; !29.10
+ < [3]      [1|                %0] %.      [1|2|3|4|5|6|7|8|9] > ARABICDATENUM2 ; !31.9
+ < [3]      [1|                %0] %. [1]  [1|2|%0]            > ARABICDATENUM2 ; !31.10
+
+LEXICON ARABICDATENUM2 !!≈ * __@CODE@__
+ < %. [1|2] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > datetag       ;
+ < %.                              [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > datetag       ;
+    .:                                                                             datetag_w_dot_cont ;
+
+LEXICON datetag_w_dot_cont !!≈ * __@CODE@__
+ dateyearcase_nullsuff_w_dot_tag ;
+ dateyearcase_fullsuff_tag       ;
+
+LEXICON ARABICCLOCK !!≈ * __@CODE@__ is a regex for clock time.
+
+! 2-digit clock time, first part:
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+ <          [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+
+! 4-digit clock time, first part:
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > CLOCK-sep ;
+
+LEXICON CLOCK-sep !!≈ * __@CODE@__ different separators for intervals, or one clock time only
+          numclock_nospan     ; ! one clock time indication only
+ -:∑-     ARABICCLOCK2        ; ! 12.00-12.30   = no space
+ –        ARABICCLOCK2        ; ! en dash
+
+  +Use/-PMatch+Use/-GC+Use/-TTS-:% ∑-%  ARABICCLOCK2x       ; ! 12.00 - 12.30 = space (common)
+                      +Use/-TTS-:∑-%    ARABICCLOCK2x       ; ! 12.00- 12.30  = inconcistent space (found in corpus)
+                      +Use/-TTS-:% ∑-   ARABICCLOCK2x       ; ! 12.00 -12.30  = inconcistent space (found in corpus)
+                      +Use/-TTS–:% –%   ARABICCLOCK2x       ; ! en dash, spaces as above
+                      +Use/-TTS–:% –    ARABICCLOCK2x       ; ! en dash
+                      +Use/-TTS–:–%     ARABICCLOCK2x       ; ! en dash
+
+ ,:,      ARABICCLOCKDECIMALS ; ! clock time with fractional seconds (e.g. sports) <myv> also used with grain 20261212
+
+!! The following lines cover the TTS use case, where we force the FST to split before and after the hyphen,
+!! to create separate analyses for each part, and with the hyphen as a separate token in between.
+!! This makes it much easier to convert the digits to text, and lay the ground for changing the case of the numbers
+!! in each part of the range.
+ @P.Pmatch.Backtrack@-@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@∑-@P.Pmatch.Backtrack@ ARABICCLOCK2 ;
+ @P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@  ARABICCLOCK2 ; ! en dash
+
+
+LEXICON ARABICCLOCK2 !!≈ * __@CODE@__ is the second component of intervals, identical to ARABICCLOCK
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+ <          [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclock ;
+
+LEXICON ARABICCLOCK2x !!≈ * __@CODE@__ is the second component of intervals,
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclockx ;
+ < [1|2|%0] [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclockx ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %. [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclockx ;
+ <          [1|2|3|4|5|6|7|8|9|%0] %: [1|2|3|4|5|%0] [1|2|3|4|5|6|7|8|9|%0] > numclockx ;
+
+LEXICON ARABICCLOCKDECIMALS !!≈ * __@CODE@__ is fractional seconds
+ <  [1|2|3|4|5|6|7|8|9|%0]+ > numclock_nospan ;
+
+LEXICON ARABICYEAR !!≈ * __@CODE@__
+ < [1|2] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > numyear ;
+
+LEXICON numyear !!≈ * __@CODE@__
+      yeartag  ; !!≈ `@CODE@` = regular, plain year
+ /:/  moreyear ; !!≈ `@CODE@` = slash as year alternative separator
+ -:∑- moreyear ; !!≈ `@CODE@` = regular hyphen
+ –:–  moreyear ; !!≈ `@CODE@` = EN DASH
+
+!! Variants with spaces on either side, are tagged as Err/Orth:
+                     +Use/-TTS–:% –%   moreyearx ; !!≈ `@CODE@` = EN DASH with space in front and after
+ +Use/-PMatch+Use/-GC+Use/-TTS-:% ∑-%  moreyearx ; !!≈ `@CODE@` = regular hyphen with space in front and after
+                     +Use/-TTS–:% –    moreyearx ; !!≈ `@CODE@` = EN DASH with space in front
+                     +Use/-TTS-:% ∑-   moreyearx ; !!≈ `@CODE@` = regular hyphen with space in front
+                     +Use/-TTS–:–%     moreyearx ; !!≈ `@CODE@` = EN DASH with space after
+                     +Use/-TTS-:∑-%    moreyearx ; !!≈ `@CODE@` = regular hyphen with space after
+
+!! The following lines cover the TTS use case, where we force the FST to split before and after the hyphen,
+!! to create separate analyses for each part, and with the hyphen as a separate token in between.
+!! This makes it much easier to convert the digits to text, and lay the ground for changing the case of the numbers
+!! in each part of the range.
+ @P.Pmatch.Backtrack@/@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@/@P.Pmatch.Backtrack@  moreyear ;
+ @P.Pmatch.Backtrack@-@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@∑-@P.Pmatch.Backtrack@ moreyear ;
+ @P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@+Use/TTS:@P.Pmatch.Backtrack@–@P.Pmatch.Backtrack@  moreyear ; ! en dash
+
+
+LEXICON moreyear !!≈ * __@CODE@__
+                              < [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > yeartagpl ;
+ < [1|2] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > yeartagpl ;
+
+LEXICON moreyearx !!≈ * __@CODE@__
+                              < [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > yeartagplx ;
+ < [1|2] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > yeartagplx ;
+
+
+LEXICON yeartagplx !!≈ * __@CODE@__
++Err/Orth:  yeartagpl ;
+
+LEXICON ARABICORD !!≈ * __@CODE@__
+ < [1|2|3|4|5|6|7|8|9|%0] [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPORD ;
+                       < [1|2|3|4|5|6|7|8|9]    > ARABICLOOPORD ;
+                                          1%0%0   ARABICLOOPORD ;
+
+
+!LEXICON ARABICLOOPphone      +358(0)16671254, 01-16671254, 166 71 254
+! + ARABICLOOPphoneNum ;   !
+!   ARABICLOOPphoneNum ;
+
+!LEXICON ARABICLOOPphoneNum    +358(0)16671254, 01-16671254, 166 71 254
+!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPphoneNum ;
+!< [1|2|3|4|5|6|7|8|9|%0] > ARABICLOOPphoneSep ;
+!< [1|2|3|4|5|6|7|8|9|%0] > ARABICCASEphone ;
+!
+!LEXICON ARABICLOOPphoneSep     +358(0)16671254, 01-16671254, 166 71 254
+!  (                      ARABICLOOPphoneNum ;
+!  )                      ARABICLOOPphoneNum ;
+!  —                      ARABICLOOPphoneNum ;
+! -:∑-                   ARABICLOOPphoneNum ;
+! %                       ARABICLOOPphoneNum ; ! Space as separator
+
+
+LEXICON REALARABICDELIMITER  !!≈ * __@CODE@__
+                     ARABICDELIMITER ; ! 1-4 arabics to casesuffixses
+             ,       REALARABICDECIM ;
+             -:∑-    REALARABICDECIM ;
+             –       REALARABICDECIM ;
+             -:∑-    REALARABIC      ; ! 1-2 multipart numbers
+             –:–     REALARABIC      ; ! 1–2 multipart numbers, n-dash
+             —:—     REALARABIC      ; ! 1—2 multipart numbers, m-dash
+            ,-:,∑-   NUM-ARABICCASES ; ! 10,-
+   ,-+Err/Orth:.∑-   NUM-ARABICCASES ; ! 10.- It is wrong, but written.
+ % %%+Use/GC+Err/MissingSpace:%%    ARABICDELIMITER ; ! 50%. It is wrong, but 75 % of us write "75%". Use this in non-TTS, it will flag the error
+ % %%+Use/GC:% %%    ARABICDELIMITER ; ! 50%. It is wrong, but 75 % of us write "75%". Use this in non-TTS, it will flag the error
+ @P.Pmatch.Backtrack@%%+Use/-GC:@P.Pmatch.Backtrack@%%    ARABICDELIMITER ; ! 50%. It is wrong, but 75 % of us write "75%". Use this in TTS, it will split in two tokens
+! % %%+Use/-TTS:% %%  ARABICDELIMITER ; ! the correct ones as well... 50 % etc. In TTS, we treat 50 and % as two tokens = easier processing
+
+LEXICON ARABICX
+ < [1|2|3|4|5|6|7|8|9|%0]+ [{ x }|{ x }:{ X }|{ × }] [1|2|3|4|5|6|7|8|9|%0]+ > ARABICXNORMTAG ; ! Go to the x
+ < [1|2|3|4|5|6|7|8|9|%0]+ [{ x }:x|{ x }:X|{ × }:×] [1|2|3|4|5|6|7|8|9|%0]+ > ARABICXERRTAG ; ! Go to the x
+
+LEXICON ARABICXNORMTAG
++Num+Arab: # ;
+
+LEXICON ARABICXERRTAG
++Num+Arab+Err/MissingSpace: # ;
+
+
+LEXICON ARABICLOOP   !!≈ * __@CODE@__
+                                               ARABIC          ;
+                                   .-:.∑-      ARABIC          ; ! 1.-2 multipart numbers ! !
+                                   .–:.–       ARABIC          ; ! 1.–2 multipart numbers ! !
+                                   .—:.—       ARABIC          ; ! 1.—2 multipart numbers ! !
+                                   .-:.% ∑-    ARABICORD       ; ! 1. -2. multipart numbers ! !
+                                   .-:.-%      ARABICORD       ; ! 1. - 2. multipart numbers ! !
+                                   .-:.% ∑-%   ARABICORD       ; ! 1. - 2. multipart numbers ! !
+                                   .–:.% –%    ARABICORD       ; ! 1. – 2. multipart numbers ! !
+                                   .-:.∑-      ARABICORD       ; ! 1.-2. multipart numbers ! !
+                                   .–:.–       ARABICORD       ; ! 1.–2. multipart numbers ! !
+                                   .—:.—       ARABICORD       ; ! 1.—2. multipart numbers ! !
+                                    -:∑-       ARABIC          ; ! 1-2 multipart numbers
+                                  -% :∑-%      ARABIC          ; ! 1- 2 multipart numbers
+                                  –% :–%       ARABIC          ; ! 1– 2 multipart numbers
+                                  —% :—%       ARABIC          ; ! 1— 2 multipart numbers
+                                  % -:% ∑-     ARABIC          ; ! 1 -2 multipart numbers
+                                  % –:% –      ARABIC          ; ! 1 –2 multipart numbers
+                                  % —:% —      ARABIC          ; ! 1 —2 multipart numbers
+   % -% +Use/-PMatch+Use/-GC+Use/-TTS:% ∑-%    ARABIC          ; ! 1 - 2 multipart numbers
+                                % –% :% –%     ARABIC          ; ! 1 – 2 multipart numbers
+                                % —% :% —%     ARABIC          ; ! 1 — 2 multipart numbers
+                               % --% :% ∑-∑-%  ARABIC          ; ! 1 -- 2 multipart numbers
+                               % ––% :% ––%    ARABIC          ; ! 1 –– 2 multipart numbers
+                               % ——% :% ——%    ARABIC          ; ! 1 —— 2 multipart numbers
+                                    .:.        ARABIC          ;
+                                   %::%:       ARABIC          ;
+                                    ,+Use/GC:,        REALARABICDECIM ; ! 1,234 decimals (was commented out -> +Use/GC only)
+                                     :         ARABIC          ; ! Allowing for "23 500" w/nbsp (init char = alt-space)
+                                     :         ARABIC          ; ! Allowing for "23 500" w/nnbsp
+!                                  % :%        ARABIC          ; ! Allowing for "23 500". Lene: Denne er plagsom og bør forbedres. F.eks. 2017 30 vil vi ikke ha om ett tall.
+                                    /:/        ARABIC          ; ! 24/12
+                                  /% :/%       ARABIC          ; ! 24/ 12
+                                  % /:% /      ARABIC          ; ! 24 /12
+                                    ':'        ARABIC          ;
+
+                            +Num+Arab:         RNum            ; ! Num Cmp Noun, with hyphen
+
+!                        % -+Err/Orth:% ∑-     ARABICDELIMITER ; ! 1 - multipart numbers - "1 -:s"?
+!                       % --+Err/Orth:% ∑-∑-   ARABICDELIMITER ; ! 1 -- multipart numbers
+!                                              ARABICDELIMITER ; ! list of number-case delimiters
+                                               ID-ARABIC       ;
+
+
+LEXICON MARKDOT !!≈ * __@CODE@__
+! This should create a new backtrack-point before the dot, but no sub-reading:
+   +Use/-PMatch:. # ;
+< "+Use/PMatch":0 "@P.Pmatch.Backtrack@" 0:%. > # ; ! This creates a split point
+   +Use/PMatch+CLBfinal: # ; ! This creates an alternative end point for those
+                             ! requiring a full stop, so that when the previous line
+                             ! forces a bactrack and reanalysis, the expression can
+                             ! end up here, and then make the additional PUNCT analysis
+                             ! of the full stop. Without this line, there will never
+                             ! be this extra analysis, and the abbr/date/whatever +
+                             ! end of sentence reading will never be possible.
+
 
 
 ! The Roman numerals !
 ! ------------------ !
 
-!!20261210!LEXICON ROMAN   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROM-THOUSAND ; !
-!!20261210! +Use/Circ: ROM-HUNDRED ; !
-!!20261210! +Use/Circ: ROM-TEN ; !
-!!20261210! +Use/Circ: ROM-ONE ; !
+LEXICON ROMAN   !!≈ * __@CODE@__  roman numerals
+ +Use/Circ: ROM-THOUSAND ; !
+ +Use/Circ: ROM-HUNDRED ; !
+ +Use/Circ: ROM-TEN ; !
+ +Use/Circ: ROM-ONE ; !
+  ROM-SINGEL ; !
 
-!!20261210!LEXICON ROM-THOUSAND   !!= * **@CODE@** 
-!!20261210! M+Use/Circ:M ROM-THOUSAND-TAG; !
-!!20261210! MM+Use/Circ:MM ROM-THOUSAND-TAG; !
-!!20261210! MMM+Use/Circ:MMM ROM-THOUSAND-TAG; !
-!!20261210! MMMM+Use/Circ:MMMM ROM-THOUSAND-TAG; !
-!!20261210! MMMMM+Use/Circ:MMMMM ROM-THOUSAND-TAG; !
-!!20261210!
-!!20261210!LEXICON ROM-THOUSAND-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: ROM-HUNDRED ; !
-!!20261210! +Use/Circ: ROM-TEN ;				!
-!!20261210! +Use/Circ: ROM-ONE ;				!
-!!20261210! +Use/Circ: ROM-SPLIT ; !
-!!20261210!
-!!20261210!LEXICON ROM-HUNDRED   !!= * **@CODE@** 
-!!20261210! C+Use/Circ:C ROM-HUNDRED-TAG; !
-!!20261210! CC+Use/Circ:CC ROM-HUNDRED-TAG; !
-!!20261210! CCC+Use/Circ:CCC ROM-HUNDRED-TAG; !
-!!20261210! CD+Use/Circ:CD ROM-HUNDRED-TAG; !
-!!20261210! D+Use/Circ:D ROM-HUNDRED-TAG; !
-!!20261210! DC+Use/Circ:DC ROM-HUNDRED-TAG; !
-!!20261210! DCC+Use/Circ:DCC ROM-HUNDRED-TAG; !
-!!20261210! DCCC+Use/Circ:DCCC ROM-HUNDRED-TAG; !
-!!20261210! CM+Use/Circ:CM ROM-HUNDRED-TAG; !
-!!20261210!
-!!20261210!LEXICON ROM-HUNDRED-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: ROM-TEN ; !
-!!20261210! +Use/Circ: ROM-ONE ;				!
-!!20261210! +Use/Circ: ROM-SPLIT ; !
-!!20261210!
-!!20261210!LEXICON ROM-TEN   !!= * **@CODE@** 
-!!20261210! X+Use/Circ:X ROM-TEN-TAG; !
-!!20261210! XX+Use/Circ:XX ROM-TEN-TAG; !
-!!20261210! XXX+Use/Circ:XXX ROM-TEN-TAG; !
-!!20261210! XL+Use/Circ:XL ROM-TEN-TAG; !
-!!20261210! L+Use/Circ:L ROM-TEN-TAG; !
-!!20261210! LX+Use/Circ:LX ROM-TEN-TAG; !
-!!20261210! LXX+Use/Circ:LXX ROM-TEN-TAG; !
-!!20261210! LXXX+Use/Circ:LXXX ROM-TEN-TAG; !
-!!20261210! XC+Use/Circ:XC ROM-TEN-TAG; !
-!!20261210!
-!!20261210!LEXICON ROM-TEN-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: ROM-ONE ; !
-!!20261210! +Use/Circ: ROM-SPLIT ; !
-!!20261210!
-!!20261210!LEXICON ROM-ONE   !!= * **@CODE@** 
-!!20261210! I+Use/Circ:I ROM-ONE-TAG; !
-!!20261210! II+Use/Circ:II ROM-ONE-TAG; !
-!!20261210! III+Use/Circ:III ROM-ONE-TAG; !
-!!20261210! IV+Use/Circ:IV ROM-ONE-TAG; !
-!!20261210! V+Use/Circ:V ROM-ONE-TAG; !
-!!20261210! VI+Use/Circ:VI ROM-ONE-TAG; !
-!!20261210! VII+Use/Circ:VII ROM-ONE-TAG; !
-!!20261210! VIII+Use/Circ:VIII ROM-ONE-TAG; !
-!!20261210! IX+Use/Circ:IX ROM-ONE-TAG; !
-!!20261210!
-!!20261210!LEXICON ROM-ONE-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210!! +N: ROMNUMTAG ; ! !The Olav viđeš fix (Roman V now gets A)
-!!20261210! +Use/Circ: ROM-SPLIT ; !
 
-! Here, we split the Roman numerals, in order to account for cases like "Kapihtal II-IV".
-! We may send this first part directly to ROM-TAG below (and get the +Num tag), or we may
-! send them through a second loop, identical to the first one, but marked wit "2" (the lexica
-! are called 2ROMAN, etc. We do this instead of making a loop, since we do not want cases
-! like "II-IV-VI-VII-IX". If that should turn out to be a good idea, a loop would do the
-!!20261210!! trick.
-!!20261210!
-!!20261210!LEXICON ROM-SPLIT   !!= * **@CODE@** 
-!!20261210! +Use/Circ:%- 2ROMAN ; ! II-VI, etc. !
-!!20261210!
-!!20261210!
-!!20261210!! Here goes loop 2.
-!!20261210!
-!!20261210!LEXICON 2ROMAN   !!= * **@CODE@** 
-!!20261210! +Use/Circ: 2ROM-THOUSAND ; !
-!!20261210! +Use/Circ: 2ROM-HUNDRED ; !
-!!20261210! +Use/Circ: 2ROM-TEN ; !
-!!20261210! +Use/Circ: 2ROM-ONE ; !
-!!20261210!
-!!20261210!LEXICON 2ROM-THOUSAND   !!= * **@CODE@** 
-!!20261210! M+Use/Circ:M 2ROM-THOUSAND-TAG; !
-!!20261210! MM+Use/Circ:MM 2ROM-THOUSAND-TAG; !
-!!20261210! MMM+Use/Circ:MMM 2ROM-THOUSAND-TAG; !
-!!20261210! MMMM+Use/Circ:MMMM 2ROM-THOUSAND-TAG; !
-!!20261210! MMMMM+Use/Circ:MMMMM 2ROM-THOUSAND-TAG; !
-!!20261210!
-!!20261210!LEXICON 2ROM-THOUSAND-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: 2ROM-HUNDRED ; !
-!!20261210! +Use/Circ: 2ROM-TEN ;				 !
-!!20261210! +Use/Circ: 2ROM-ONE ;				!
-!!20261210!
-!!20261210!LEXICON 2ROM-HUNDRED   !!= * **@CODE@** 
-!!20261210! C+Use/Circ:C 2ROM-HUNDRED-TAG; !
-!!20261210! CC+Use/Circ:CC 2ROM-HUNDRED-TAG; !
-!!20261210! CCC+Use/Circ:CCC 2ROM-HUNDRED-TAG; !
-!!20261210! CD+Use/Circ:CD 2ROM-HUNDRED-TAG; !
-!!20261210! D+Use/Circ:D 2ROM-HUNDRED-TAG; !
-!!20261210! DC+Use/Circ:DC 2ROM-HUNDRED-TAG; !
-!!20261210! DCC+Use/Circ:DCC 2ROM-HUNDRED-TAG; !
-!!20261210! DCCC+Use/Circ:DCCC 2ROM-HUNDRED-TAG; !
-!!20261210! CM+Use/Circ:CM 2ROM-HUNDRED-TAG; !
-!!20261210!
-!!20261210!LEXICON 2ROM-HUNDRED-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: 2ROM-TEN ; !
-!!20261210! +Use/Circ: 2ROM-ONE ;				!
-!!20261210!LEXICON 2ROM-TEN   !!= * **@CODE@** 
-!!20261210! X+Use/Circ:X 2ROM-TEN-TAG; !
-!!20261210! XX+Use/Circ:XX 2ROM-TEN-TAG; !
-!!20261210! XXX+Use/Circ:XXX 2ROM-TEN-TAG; !
-!!20261210! XL+Use/Circ:XL 2ROM-TEN-TAG; !
-!!20261210! L+Use/Circ:L 2ROM-TEN-TAG; !
-!!20261210! LX+Use/Circ:LX 2ROM-TEN-TAG; !
-!!20261210! LXX+Use/Circ:LXX 2ROM-TEN-TAG; !
-!!20261210! LXXX+Use/Circ:LXXX 2ROM-TEN-TAG; !
-!!20261210! XC+Use/Circ:XC 2ROM-TEN-TAG; !
-!!20261210!
-!!20261210!LEXICON 2ROM-TEN-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210! +Use/Circ: 2ROM-ONE ; !
-!!20261210!
-!!20261210!LEXICON 2ROM-ONE   !!= * **@CODE@** 
-!!20261210! I+Use/Circ:I 2ROM-ONE-TAG; !
-!!20261210! II+Use/Circ:II 2ROM-ONE-TAG; !
-!!20261210! III+Use/Circ:III 2ROM-ONE-TAG; !
-!!20261210! IV+Use/Circ:IV 2ROM-ONE-TAG; !
-!!20261210! V+Use/Circ:V 2ROM-ONE-TAG; !
-!!20261210! VI+Use/Circ:VI 2ROM-ONE-TAG; !
-!!20261210! VII+Use/Circ:VII 2ROM-ONE-TAG; !
-!!20261210! VIII+Use/Circ:VIII 2ROM-ONE-TAG; !
-!!20261210! IX+Use/Circ:IX 2ROM-ONE-TAG; !
-!!20261210!
-!!20261210!LEXICON 2ROM-ONE-TAG   !!= * **@CODE@** 
-!!20261210! +Use/Circ: ROMNUMTAG ; !
-!!20261210!
-!!20261210!LEXICON ROMNUMTAG   !!= * **@CODE@**
-!!20261210! +Num+Sg+Nom+Indef+Use/Circ:%> # ; !
-!!20261210!! +Num+Gen+Use/Circ:%> # ; 2022-02-02 no morphology, no oblique case
+LEXICON ROM-SINGEL   !!≈ * __@CODE@__
+    I+Use/NG:i    ROM-ONE-TAG ;
+   II+Use/NG:ii   ROM-ONE-TAG ;
+  III+Use/NG:iii  ROM-ONE-TAG ;
+   IV+Use/NG:iv   ROM-ONE-TAG ;
+    V+Use/NG:v    ROM-ONE-TAG ;
+   VI+Use/NG:vi   ROM-ONE-TAG ;
+  VII+Use/NG:vii  ROM-ONE-TAG ;
+ VIII+Use/NG:viii ROM-ONE-TAG ;
+   IX+Use/NG:ix   ROM-ONE-TAG ;
+    X+Use/NG:x   ROM-ONE-TAG ;
+   XI+Use/NG:xi   ROM-ONE-TAG ;
+   XII+Use/NG:xii   ROM-ONE-TAG ;
+   XIII+Use/NG:xiii   ROM-ONE-TAG ;
+   XIV+Use/NG:xiv   ROM-ONE-TAG ;
+   XV+Use/NG:xv   ROM-ONE-TAG ;
+   XVI+Use/NG:xvi   ROM-ONE-TAG ;
+   XVII+Use/NG:xvii   ROM-ONE-TAG ;
+   XVIII+Use/NG:xviii   ROM-ONE-TAG ;
+   XIX+Use/NG:xix   ROM-ONE-TAG ;
+   XX+Use/NG:xx   ROM-ONE-TAG ;
+
+
+LEXICON ROM-THOUSAND   !!≈ * __@CODE@__
+     M+Use/Circ:M     ROM-THOUSAND-TAG ;
+    MM+Use/Circ:MM    ROM-THOUSAND-TAG ;
+   MMM+Use/Circ:MMM   ROM-THOUSAND-TAG ;
+  MMMM+Use/Circ:MMMM  ROM-THOUSAND-TAG ;
+ MMMMM+Use/Circ:MMMMM ROM-THOUSAND-TAG ;
+
+LEXICON ROM-THOUSAND-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG   ; !
+ +Use/Circ: ROM-HUNDRED ; !
+ +Use/Circ: ROM-TEN     ; !
+ +Use/Circ: ROM-ONE     ; !
+ +Use/Circ: ROM-SPLIT   ; !
+
+LEXICON ROM-HUNDRED   !!≈ * __@CODE@__
+    C+Use/Circ:C    ROM-HUNDRED-TAG ;
+   CC+Use/Circ:CC   ROM-HUNDRED-TAG ;
+  CCC+Use/Circ:CCC  ROM-HUNDRED-TAG ;
+   CD+Use/Circ:CD   ROM-HUNDRED-TAG ;
+    D+Use/Circ:D    ROM-HUNDRED-TAG ;
+   DC+Use/Circ:DC   ROM-HUNDRED-TAG ;
+  DCC+Use/Circ:DCC  ROM-HUNDRED-TAG ;
+ DCCC+Use/Circ:DCCC ROM-HUNDRED-TAG ;
+   CM+Use/Circ:CM   ROM-HUNDRED-TAG ;
+
+LEXICON ROM-HUNDRED-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG ;
+ +Use/Circ: ROM-TEN   ;
+ +Use/Circ: ROM-ONE   ;
+ +Use/Circ: ROM-SPLIT ;
+
+LEXICON ROM-TEN   !!≈ * __@CODE@__
+    X+Use/Circ:X    ROM-TEN-TAG ;
+   XX+Use/Circ:XX   ROM-TEN-TAG ;
+  XXX+Use/Circ:XXX  ROM-TEN-TAG ;
+   XL+Use/Circ:XL   ROM-TEN-TAG ;
+    L+Use/Circ:L    ROM-TEN-TAG ;
+   LX+Use/Circ:LX   ROM-TEN-TAG ;
+  LXX+Use/Circ:LXX  ROM-TEN-TAG ;
+ LXXX+Use/Circ:LXXX ROM-TEN-TAG ;
+   XC+Use/Circ:XC   ROM-TEN-TAG ;
+
+LEXICON ROM-TEN-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG ;
+ +Use/Circ: ROM-ONE   ;
+ +Use/Circ: ROM-SPLIT ;
+
+LEXICON ROM-ONE   !!≈ * __@CODE@__
+    I:I    ROM-ONE-TAG ;
+   II:II   ROM-ONE-TAG ;
+  III:III  ROM-ONE-TAG ;
+   IV:IV   ROM-ONE-TAG ;
+    V:V    ROM-ONE-TAG ;
+   VI:VI   ROM-ONE-TAG ;
+  VII:VII  ROM-ONE-TAG ;
+ VIII:VIII ROM-ONE-TAG ;
+   IX:IX   ROM-ONE-TAG ;
+
+LEXICON ROM-ONE-TAG   !!≈ * __@CODE@__
+  +Use/Circ: ROMNUMTAG ;
+!        +N: ROMNUMTAG ; ! !The Olav viđeš fix (Roman V now gets A)
+  +Use/Circ: ROM-SPLIT ;
+
+! Here, we split the Roman numerals, in order to account for cases like
+! "Kapihtal II-IV". We may send this first part directly to ROM-TAG below (and
+! get the +Num tag), or we may send them through a second loop, identical to
+! the first one, but marked wit "2" (the lexica are called 2ROMAN, etc. We do
+! this instead of making a loop, since we do not want cases like
+! "II-IV-VI-VII-IX". If that should turn out to be a good idea, a loop would
+! do the trick.
+
+LEXICON ROM-SPLIT   !!≈ * __@CODE@__
+ -+Use/Circ:∑- 2ROMAN ; ! II-VI, etc. !
+
+
+! Here goes loop 2.
+
+LEXICON 2ROMAN   !!≈ * __@CODE@__
+ +Use/Circ: 2ROM-THOUSAND ;
+ +Use/Circ: 2ROM-HUNDRED  ;
+ +Use/Circ: 2ROM-TEN      ;
+ +Use/Circ: 2ROM-ONE      ;
+
+LEXICON 2ROM-THOUSAND   !!≈ * __@CODE@__
+     M+Use/Circ:M     2ROM-THOUSAND-TAG ;
+    MM+Use/Circ:MM    2ROM-THOUSAND-TAG ;
+   MMM+Use/Circ:MMM   2ROM-THOUSAND-TAG ;
+  MMMM+Use/Circ:MMMM  2ROM-THOUSAND-TAG ;
+ MMMMM+Use/Circ:MMMMM 2ROM-THOUSAND-TAG ;
+
+LEXICON 2ROM-THOUSAND-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG    ;
+ +Use/Circ: 2ROM-HUNDRED ;
+ +Use/Circ: 2ROM-TEN     ;
+ +Use/Circ: 2ROM-ONE     ;
+
+LEXICON 2ROM-HUNDRED   !!≈ * __@CODE@__
+    C+Use/Circ:C    2ROM-HUNDRED-TAG ;
+   CC+Use/Circ:CC   2ROM-HUNDRED-TAG ;
+  CCC+Use/Circ:CCC  2ROM-HUNDRED-TAG ;
+   CD+Use/Circ:CD   2ROM-HUNDRED-TAG ;
+    D+Use/Circ:D    2ROM-HUNDRED-TAG ;
+   DC+Use/Circ:DC   2ROM-HUNDRED-TAG ;
+  DCC+Use/Circ:DCC  2ROM-HUNDRED-TAG ;
+ DCCC+Use/Circ:DCCC 2ROM-HUNDRED-TAG ;
+   CM+Use/Circ:CM   2ROM-HUNDRED-TAG ;
+
+LEXICON 2ROM-HUNDRED-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG ;
+ +Use/Circ: 2ROM-TEN  ;
+ +Use/Circ: 2ROM-ONE  ;
+
+LEXICON 2ROM-TEN   !!≈ * __@CODE@__
+    X+Use/Circ:X    2ROM-TEN-TAG ;
+   XX+Use/Circ:XX   2ROM-TEN-TAG ;
+  XXX+Use/Circ:XXX  2ROM-TEN-TAG ;
+   XL+Use/Circ:XL   2ROM-TEN-TAG ;
+    L+Use/Circ:L    2ROM-TEN-TAG ;
+   LX+Use/Circ:LX   2ROM-TEN-TAG ;
+  LXX+Use/Circ:LXX  2ROM-TEN-TAG ;
+ LXXX+Use/Circ:LXXX 2ROM-TEN-TAG ;
+   XC+Use/Circ:XC   2ROM-TEN-TAG ;
+
+LEXICON 2ROM-TEN-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG ;
+ +Use/Circ: 2ROM-ONE  ;
+
+LEXICON 2ROM-ONE   !!≈ * __@CODE@__
+    I:I    2ROM-ONE-TAG ;
+   II:II   2ROM-ONE-TAG ;
+  III:III  2ROM-ONE-TAG ;
+   IV:IV   2ROM-ONE-TAG ;
+    V:V    2ROM-ONE-TAG ;
+   VI:VI   2ROM-ONE-TAG ;
+  VII:VII  2ROM-ONE-TAG ;
+ VIII:VIII 2ROM-ONE-TAG ;
+   IX:IX   2ROM-ONE-TAG ;
+
+LEXICON 2ROM-ONE-TAG   !!≈ * __@CODE@__
+ +Use/Circ: ROMNUMTAG ;
+
+
 
 
 ! A final section with some isolated numeral expresssions !
 ! ------------------------------------------------------- !
 
-!!20261210!LEXICON ISOLATED-NUMEXP   !!= * **@CODE@**
-!!20261210! ½+Num:½ # ;
-!!20261210! ¹+Num:¹ # ;
-!!20261210! ²+Num:² # ;
-!!20261210! ³+Num:³ # ;
-!!20261210! ¼+Num:¼ # ;
-!!20261210! ¾+Num:¾ # ;
+LEXICON ISOLATED-NUMEXP   !!≈ * __@CODE@__ some isolated numeral expressions
+           ½:½   NUMTAG ;
+           ¹:¹   NUMTAG ;
+           ²:²   NUMTAG ;
+           ³:³   NUMTAG ;
+           ¼:¼   NUMTAG ;
+           ¾:¾   NUMTAG ;
+
+
+
+
+
