@@ -1403,6 +1403,9 @@ SELECT ("кель") IF (-1 TAKESLANG);#!!
 SELECT ("лисемс") IF (0 ("Ли") OR ("Лис")) (NOT 0* HASSCPERSON BARRIER CLB OR BOS OR EOS);
 # Листянояк ушов,...
 
+REMOVE:NoBareDigitWhenCard (Num Arab Sg Nom) - (Card) IF (0 (Num Arab Card Sg Nom Indef)) ;
+REMOVE:NoCLBfinalWithoutDot (A Arab Ord) + (CLBfinal) IF (NOT 0 ("<.*\\.>"r)) ;
+
 SELECT:DayOfMonth DAYOFMONTH IF (1 ("чистэ")) (0 Num);
 SELECT:TestNum (Num) IF (0 (Symbol));
 
