@@ -22,7 +22,7 @@ LEXICON dateyearcase_fullsuff_tag
 
 LEXICON numclock_nospan
 ! +Num+Arab+Sem/Time-clock: dateyearcase ; !foreløpig
- +Num+Arab: dateyearcase ; !<myv> other measurements as well
+ +Num+Arab+Card: dateyearcase ; !<myv> other measurements as well
 
 LEXICON numclock
  +Num+Arab+Sem/Time-clock+Span: dateyearcase ; !foreløpig
@@ -37,9 +37,9 @@ LEXICON numclockx
 LEXICON NUM-ARABICCASES
 +Num:   ARABICCASES ;
 
-LEXICON ID-ARABIC
-+Num+Arab+Sem/ID:   ENDLEX ;
-+Num+Arab+Sem/ID:%:  DIGITCASE ; ! This is the 1984:s case.
+!!20261212!LEXICON ID-ARABIC
+!!20261212!+Num+Arab+Sem/ID:   ENDLEX ;
+!!20261212!+Num+Arab+Sem/ID:%:  DIGITCASE ; ! This is the 1984:s case. (this might work for Finnish, but not really)
 
 LEXICON ARABICLOOPORD   !!≈ * __@CODE@__ ordinals
              +A+Arab+Ord+Attr:   MARKDOT            ; ! 16. as attr
@@ -600,7 +600,7 @@ LEXICON ARABICLOOP   !!≈ * __@CODE@__
 !                        % -+Err/Orth:% ∑-     ARABICDELIMITER ; ! 1 - multipart numbers - "1 -:s"?
 !                       % --+Err/Orth:% ∑-∑-   ARABICDELIMITER ; ! 1 -- multipart numbers
 !                                              ARABICDELIMITER ; ! list of number-case delimiters
-                                               ID-ARABIC       ;
+!20261212                                               ID-ARABIC       ;
 
 
 LEXICON MARKDOT !!≈ * __@CODE@__
