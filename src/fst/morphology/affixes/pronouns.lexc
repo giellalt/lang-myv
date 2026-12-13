@@ -29,6 +29,7 @@ LEXICON PRONOUN-TYPES
 невате+Pron+Dem:невате PRON-DEM-CASE ;
 ковата+Pron+Dem:ковата PRON-DEM-CASE ;
 товата+Pron+Dem:товата PRON-DEM-CASE ;
+тоната+Pron+Dem:тоната PRON-DEM-CASE ;
 
 
 ! ============================= !
@@ -1459,19 +1460,20 @@ LEXICON PRON_MEZE_Cases !мезе:м^ӓ4
 LEXICON _KUDO-Indef_Pronouns-Cases
 +Pl+Nom+Indef:%>т{ЬØ} INDEF-ENDS-HERE ; 
 
-+Ela:%>ст{оэØ} INDEF-ENDS-HERE ;
-+Ine:%>с{оэØ} INDEF-ENDS-HERE ;
-+Ill:%>с INDEF-ENDS-HERE ;
-+Dat:%>нень INDEF-ENDS-HERE ;
-+Abe:%>вт{оеэ}мО1 INDEF-ENDS-HERE ;
-+Abl:%>{дт}О1 INDEF-ENDS-HERE ;
++Ela+Indef:%>ст{оэØ} INDEF-ENDS-HERE ;
++Ine+Indef:%>с{оэØ} INDEF-ENDS-HERE ;
++Ill+Indef:%>с INDEF-ENDS-HERE ;
++Dat+Indef:%>нень INDEF-ENDS-HERE ;
++Abe+Indef:%>вт{оеэ}мО1 INDEF-ENDS-HERE ;
++Abl+Indef:%>{дт}О1 INDEF-ENDS-HERE ;
++Cmpr+Indef:%>шка INDEF-ENDS-HERE ;
 +Ela+Der/GenAttr:%>ст{оэØ}%>нь INDEF-ENDS-HERE ;
 +Abl+Der/GenAttr:%>{дт}О1%>нь INDEF-ENDS-HERE ;
 +Ine+Der/GenAttr:%>с{оэØ}%>нь INDEF-ENDS-HERE ;
-+Gen:%>нь INDEF-ENDS-HERE ;
++Gen+Indef:%>нь INDEF-ENDS-HERE ;
 !2009-09-29!+Ine:%>с{оэØ} _KUDO-Tenses1 ;
 +Ill:%>з{оэØ} INDEF-ENDS-HERE ;
-+Ill:%>з{оэØ}нь INDEF-ENDS-HERE ;
++Ill+Indef:%>з{оэØ}нь INDEF-ENDS-HERE ;
 
 +Sg+Nom+Def:%>сь INDEF-ENDS-HERE ;
 +Sg+Gen+Def:%>нть INDEF-ENDS-HERE ;
@@ -1814,6 +1816,7 @@ LEXICON REL/INTERR_PRONOUNS
 знярс+Adv+Rel+Ill:знярс ENDLEX ;
 зняро+Adv+Rel:зняро Indef_Pronouns-Cases ;
 зяро+Adv+Rel:зяро _KUDO-Indef_Pronouns-Cases ;
+зярыя+Pron:зярыя _KUDO-Indef_Pronouns-Cases ;
 
 !кодамо+A+Rel+Pl+Nom+Def:кодатнэ ENDLEX ;
 !2017-11-05кона+Det+Rel+Nom+Sg:кона ENDLEX ;
