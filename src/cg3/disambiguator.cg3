@@ -1147,6 +1147,12 @@ SUBSTITUTE:SurnameVsLatNounAfterDash (<W:0.0>) (<W:1.0>) TARGET (N Prop Sg Nom I
     #TODO: (NOT 1 (N Prop)) is too strict: Ошов Ларя велявтсь / Ошов Промза сась are also Lat (motion verb, temporal adverbial);
     # needs additive weights (see <P:x> prototype), not a second SUBSTITUTE on a reading that already has <W:1.0>.
 ## 2026-12-04.h close
+## 2026-12-12.a open
+# === disambiguator.cg3: after SurnameVsLatNounAfterDash (line 1145) ===
+# --- Verbless title: Валске Сура лангсо. '[It is] morning on the Sura.' Noun head, not Adv.
+SUBSTITUTE:VerblessTitleNounNotAdv (<W:0.0>) (<W:2.0>) TARGET (Adv) IF (0 (N Sg Nom Indef)) (-1 BOS) (1 (N Nom) OR (N Gen)) (2 (N Relat) OR (Po)) (3 CLB OR EOS) ;
+## 2026-12-12.a close
+
 #
 #SUBSTITUTE (IV) (*) TARGET (*) ;
 #SUBSTITUTE (TV) (*) TARGET (*) ;
@@ -1404,7 +1410,7 @@ SELECT ("лисемс") IF (0 ("Ли") OR ("Лис")) (NOT 0* HASSCPERSON BARRIE
 # Листянояк ушов,...
 
 REMOVE:NoBareDigitWhenCard (Num Arab Sg Nom) - (Card) IF (0 (Num Arab Card Sg Nom Indef)) ;
-REMOVE:NoCLBfinalWithoutDot (A Arab Ord) + (CLBfinal) IF (NOT 0 ("<.*\\.>"r)) ;
+REMOVE:NoCLBfinalWithoutDot (CLBfinal) + (A Arab Ord) IF (NOT 0 ("<.*\\.>"r)) ;
 
 SELECT:DayOfMonth DAYOFMONTH IF (1 ("чистэ")) (0 Num);
 SELECT:TestNum (Num) IF (0 (Symbol));
