@@ -446,8 +446,8 @@ LEXICON N_LAV !depricate
  N_BV ;
 LEXICON N_BV_rus100
 +Use/SpellNoSugg: N_BV ;
-LEXICON N_BV_errorth
-+Err/Orth: N_BV ;
+!LEXICON N_BV_errorth
+!+Err/Orth: N_BV ;
 LEXICON N_BV_hum
 +Sem/Hum: N_BV ;
 LEXICON N_BV_mnth
@@ -636,6 +636,8 @@ LEXICON N_L1_PL
 
 LEXICON N_BK_rus100
 +Use/SpellNoSugg: N_BK ;
+LEXICON N_BK_errorth
++Err/Orth: N_BK ;
 LEXICON N_RELAT_BK
 @U.COMPOUND.NO@@D.COMPOUND.YES@+Relat:@U.COMPOUND.NO@@D.COMPOUND.YES@ N_BK ;
 LEXICON N_BK_hum
