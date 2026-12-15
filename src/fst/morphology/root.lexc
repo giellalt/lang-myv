@@ -1654,15 +1654,21 @@ LEXICON alo-SPAT-NoArg
 !+Rel+Loc:%>О1 K ; !_KUDO-Indef--Poss ;
 !+Rel+Prl:%>Г2а K ; !_KUDO-Indef--Poss ;
 
+!LEXICON HUM_PLUS_MEZE
+!+SP+Gen+Indef:-мезень # ;
+!+Pl+Nom+Indef:-мезть # ;
 
-
-!LEXICON Mezty
-!+Assoc+Pl+Nom:%>мезть K ;
-!+Assoc+Dat:%>мезнень K ;
-!+Assoc+Gen:%>мезень K ;
-!+Assoc+Abl:%>мезде K ;
-!+Assoc+Abe:%>мезевтеме K ;
-!!+Assoc:%>мезть K
+LEXICON MEZT1 !hum +
++Assoc+Pl+Nom+Indef:-мезть K ;
++Assoc+SP+Dat+Indef:-мезнень K ;
++Assoc+SP+Gen+Indef:-мезень K ;
++Assoc+SP+Abl+Indef:-мезде K ;
++Assoc+SP+Abe+Indef:-мезевтеме K ;
++Assoc+Pl+Nom+Indef+Err/Orth-no-hyphen:%>мезть K ;
++Assoc+SP+Dat+Indef+Err/Orth-no-hyphen:%>мезнень K ;
++Assoc+SP+Gen+Indef+Err/Orth-no-hyphen:%>мезень K ;
++Assoc+SP+Abl+Indef+Err/Orth-no-hyphen:%>мезде K ;
++Assoc+SP+Abe+Indef+Err/Orth-no-hyphen:%>мезевтеме K ;
 
 
 
