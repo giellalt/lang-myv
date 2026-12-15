@@ -58,20 +58,20 @@ LEXICON Deriv-RUS-V_SURMAL
 
 LEXICON Deriv-RUS-IJ_SURMAL
 !! Багрий:Багр
-:ий PROP_KAL_SURMAL ;
+:ий PROP_J_sur ;
 !:яя PROP_KUDO_SURFEM ;
 
 LEXICON Deriv-RUS-KIJ_SURMAL
 !! Аморский:Аморск
-:ий PROP_KAL_SURMAL ;
+:ий PROP_J_sur ;
 !:ая PROP_KUDO_SURFEM ;
 +Orth/Colloq:ой PROP_KAL_SURMAL ;! a Erzya version
 LEXICON Deriv-RUS-OJ_SURMAL
-:ой PROP_KAL_SURMAL ;
+:ой PROP_J_sur ;
 !:ая PROP_KUDO_SURFEM ;
 
 LEXICON Deriv-RUS-YJ_SURMAL
-:ый PROP_KAL_SURMAL ;
+:ый PROP_J_sur ;
 !:ая PROP_KUDO_SURFEM ;
 
 LEXICON Deriv-RUS-AN_SURMAL
@@ -82,24 +82,26 @@ LEXICON Deriv-RUS-IN_SURMAL
 
 
 LEXICON PROP_KAL_SURMAL
++Sem/Mal-Sur: MEZT1 ;
 +Sem/Mal-Sur: N_BL-Derivation ;
 +Sem/Mal-Sur: N_BL-Def-Declension ;
 +Sem/Mal-Sur: _KAL-Indef-Declension ;
 +Sem/Mal-Sur: N_BL-Poss-Declension-CX ;
 
 LEXICON PROP_KUDO_SURFEM
++Sem/Fem-Sur: MEZT1 ;
 +Sem/Fem-Sur: N_KUDO-Derivation ;
 +Sem/Fem-Sur: NMN_DEF_DECLENSION ;
 +Sem/Fem-Sur: _KUDO-Indef-Declension ;
 +Sem/Fem-Sur: N_KUDO-Poss-Declension-CX ;
 
 LEXICON CYRL-CONS_SUR
- PROP_KAL_sur ;
+ PROP_BL_sur ;
 
 LEXICON PROP_KAL_SUR
 PROP_BL_sur ;
-LEXICON PROP_KAL_sur
-PROP_BL_sur ;
+!LEXICON PROP_KAL_sur
+!PROP_BL_sur ;
 
 
 !LEXICON PROP_RUS_JA
@@ -117,10 +119,8 @@ PROP_BL_sur ;
 !LEXICON CYRL-K_sur
 ! PROP_BK_sur ;
 
-!LEXICON PROP_LAK_sur !Depricate
-! PROP_KAL_sur ;
-LEXICON PROP_LAK_mal !Depricate
- PROP_BK_mal ;
+!LEXICON PROP_LAK_mal !Depricate
+! PROP_BK_mal ;
 LEXICON PROP_BK_mal
 +Sem/Mal: PROP_BK ;
 !LEXICON PROP_BK_sur
@@ -132,6 +132,7 @@ LEXICON PROP_BL_constellation
 LEXICON PROP_BL_divinity
 +Sem/Divinity: PROP_BL ;
 LEXICON PROP_BL_fem
++Sem/Fem: MEZT1 ;
 +Sem/Fem: PROP_BL ;
 LEXICON PROP_BL_mal
 +Sem/Mal: PROP_BL ;
@@ -305,6 +306,7 @@ LEXICON PROP_KEL1 !Depricate
 LEXICON PROP_L1
 : N_L1 ;
 LEXICON PROP_N1_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_N1 ;
 LEXICON PROP_N1_plc
 +Sem/Plc: PROP_N1 ;
@@ -313,7 +315,8 @@ LEXICON PROP_N1
 LEXICON PROP_RUF1_fem
  PROP_BV1_fem ;
 LEXICON PROP_BV1_fem
-: PROP_BV1 ;
++Sem/Fem: MEZT1 ;
++Sem/Fem: PROP_BV1 ;
 !LEXICON PROP_RUF1
 !: PROP_BV1 ;
 LEXICON PROP_BV1
@@ -321,9 +324,10 @@ LEXICON PROP_BV1
 
 !LEXICON PROP_LAK_rus100
 !+Use/SpellNoSugg: PROP_LAK ;
-LEXICON PROP_LAK
-: N_BK ;
+!LEXICON PROP_LAK
+!: N_BK ;
 LEXICON PROP_BN_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_BN ;
 LEXICON PROP_BN_plc
 +Sem/Plc: PROP_BN ;
@@ -340,13 +344,15 @@ LEXICON PROP_BRV
 LEXICON PROP_OSH_fem !depricate
  PROP_BSH_fem;
 LEXICON PROP_BSH_fem
-: PROP_BSH ;
++Sem/Fem: MEZT1 ;
++Sem/Fem: PROP_BSH ;
 LEXICON PROP_OSH_holiday !depricate
  PROP_BSH_holiday ;
 LEXICON PROP_BSH_holiday
 : PROP_BSH ;
 LEXICON PROP_BSH_mal
-: PROP_BSH ;
++Sem/Mal: MEZT1 ;
++Sem/Mal: PROP_BSH ;
 LEXICON PROP_BSH_plc
 : PROP_BSH ;
 LEXICON PROP_BSH
@@ -358,16 +364,19 @@ LEXICON PROP_BS_constellation
 LEXICON PROP_BS_holiday
 +Sem/Holiday: PROP_BS ;
 LEXICON PROP_BS_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_BS ;
 LEXICON PROP_BS_plc
 +Sem/Plc: PROP_BS ;
 LEXICON PROP_BS
 : N_BS ;
 LEXICON PROP_BT_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_BT ;
 LEXICON PROP_BT
 : N_BT ;
 LEXICON PROP_BV_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_BV ;
 LEXICON PROP_BV_plc
 +Sem/Plc: PROP_BV ;
@@ -391,6 +400,7 @@ LEXICON PROP_BZ-PL_constellation
 LEXICON PROP_BZ_divinity
 +Sem/Divinity: PROP_BZ ;
 LEXICON PROP_BZ_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: PROP_BZ ;
 LEXICON PROP_BZ_plc
 +Sem/Plc: PROP_BZ ;
@@ -411,20 +421,24 @@ LEXICON PROP_FC
 LEXICON PROP_FCH
 : N_FCH ;
 LEXICON PROP_FK_mal
-: PROP_FK ;
++Sem/Mal: MEZT1 ;
++Sem/Mal: PROP_FK ;
 LEXICON PROP_FK
 : N_FK ;
 LEXICON PROP_FL_mal
-: PROP_FL ;
++Sem/Mal: MEZT1 ;
++Sem/Mal: PROP_FL ;
 LEXICON PROP_FL
 : N_FL ;
 LEXICON PROP_FN_mal
-: PROP_FN ;
++Sem/Mal: MEZT1 ;
++Sem/Mal: PROP_FN ;
 LEXICON PROP_FN
 : N_FN ;
 LEXICON PROP_FRV
 : N_FRV ;
 LEXICON PROP_FS_mal
++Sem/Mal: MEZT1 ;
 +Sem/Mal: N_FS ;
 LEXICON PROP_FS_plc
 +Sem/Plc: N_FS ;
@@ -506,12 +520,14 @@ LEXICON PROP_MIXF_TE
 LEXICON PROP_J_divinity
 +Sem/Divinity: PROP_J ;
 LEXICON PROP_J_fem
++Sem/Fem: MEZT1 ;
 +Sem/Fem: PROP_J ;
 LEXICON PROP_J_plc
 +Sem/Plc: PROP_J ;
 LEXICON PROP_J_rvr
 +Sem/Rvr: PROP_J ;
 LEXICON PROP_J_sur
++Sem/Sur: MEZT1 ;
 +Sem/Sur: PROP_J ;
 LEXICON PROP_J
  N_J ;
@@ -519,9 +535,10 @@ LEXICON PROP_J
 LEXICON PROP_PANGO_constellation
 +Sem/Constellation: PROP_PANGO ;
 LEXICON PROP_PANGO_fem
- PROP_PANGO ;
++Sem/Fem: MEZT1 ;
++Sem/Fem: PROP_PANGO ;
 LEXICON PROP_PANGO_mal
- PROP_PANGO ;
++Sem/Mal: PROP_PANGO ;
 LEXICON PROP_PANGO
 : N_PANGO-Derivation ;
 : N_PANGO-Def-Declension ;
@@ -575,14 +592,14 @@ LEXICON PROP_KUDO
 
 
 LEXICON PROP_KAL_MAL
-: PROP_BL_mal ;
++Sem/Mal: PROP_BL_mal ;
 LEXICON PROP_KAL_mal
-: PROP_BL_mal ;
++Sem/Mal: PROP_BL_mal ;
 LEXICON PROP_KAL_fem
 : PROP_BL_fem ;
 
 LEXICON PROP_J_MAL
- PROP_J_mal ;
++Sem/Mal: PROP_J_mal ;
 LEXICON PROP_J_mal
 +Sem/Mal: PROP_J ;
 
@@ -619,6 +636,7 @@ LEXICON PROP_KUDO_mal
 +Sem/Mal: NMN_KUDO ;
 
 LEXICON PROP_L1_fem
++Sem/Fem: MEZT1 ;
 +Sem/Fem: PROP_L1 ;
 LEXICON PROP_L1_mal
 +Sem/Mal: PROP_L1 ;
@@ -637,6 +655,7 @@ LEXICON PROP_KAL_FEM
 PROP_BL_fem ;
 
 LEXICON PROP_J_FEM
++Sem/Fem: MEZT1 ;
 +Sem/Fem: PROP_J ;
 
 !LEXICON PROP_LAK_FEM
@@ -663,6 +682,7 @@ LEXICON PROP_PANGO_FEM
 LEXICON PROP_KUDO_FEM !depr
  PROP_KUDO_fem ;
 LEXICON PROP_KUDO_fem
++Sem/Fem: MEZT1 ;
 +Sem/Fem: NMN_KUDO ;
 
 
