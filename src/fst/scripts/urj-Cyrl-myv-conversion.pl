@@ -35,14 +35,18 @@ while(<>) {
 	s/(о|а|я|ё|у|ю)(ч|ш|ж) (PROP_KAL|PROP_OSH)/$1$2 PROP_BSH/g ;
 	s/(е|ы|и|э)(ч|ш|ж) (PROP_KAL|PROP_OSH)/$1$2 PROP_FSH/g ;
 	
-	s/(о|а|я|ё|у|ю)(д|л|н|р) CYRL-SIBILANT_SUR/$1$2 PROP_BL_sur/g ;
-	s/(е|ы|и|э)(д|л|н|р) CYRL-SIBILANT_SUR/$1$2 PROP_FL_sur/g ;
+	s/(о|а|я|ё|у|ю)(д|л|р) CYRL-SIBILANT_SUR/$1$2 PROP_BL_sur/g ;
+	s/(о|а|я|ё|у|ю)(н) CYRL-SIBILANT_SUR/$1$2 PROP_BN_sur/g ;
+	s/(е|ы|и|э)(д|л|р) CYRL-SIBILANT_SUR/$1$2 PROP_FL_sur/g ;
+	s/(е|ы|и|э)(н) CYRL-SIBILANT_SUR/$1$2 PROP_FN_sur/g ;
 	
-	s/(е|ы|и|э)(|[бвгджзклмнпрстфхцчш]+)(д|л|н|р) PROP_KAL/$1$2$3 PROP_FL/g ;
-	s/(д|л|н|р)(ь) PROP_KAL/$1$2 PROP_L1/g ;
+	s/(е|ы|и|э)([бвгджзклмнпрстфхцчш]*)(д|л|р) PROP_KAL/$1$2$3 PROP_FL/g ;
+	s/(е|ы|и|э)([бвгджзклмнпрстфхцчш]*)(н) PROP_KAL/$1$2$3 PROP_FN/g ;
+	s/(д|л|р)(ь) PROP_KAL/$1$2 PROP_L1/g ;
+	s/(н)(ь) PROP_KAL/$1$2 PROP_N1/g ;
 	
-	s/(о|а|я|ё|у|ю)(т) CYRL-T_SUR/$1$2 PROP_BT_sur/g ;
-	s/(е|ы|и|э)(т) CYRL-T_SUR/$1$2 PROP_FT_sur/g ;
+	s/(о|а|я|ё|у|ю)([бвгджзклмнпрстфхцчш]*)(т) CYRL-T_SUR/$1$2$3 PROP_BT_sur/g ;
+	s/(е|ы|и|э)([бвгджзклмнпрстфхцчш]*)(т) CYRL-T_SUR/$1$2$3 PROP_FT_sur/g ;
 	s/(ть) (CYRL-T_SUR|CYRL-CONS_SUR)/$1 PROP_T1_sur/g ;
 	
 	s/(о|а|я|ё|у|ю)(|[бвгджзклмнпрстфхцчш]+)(т) PROP_KAL/$1$2$3 PROP_BT/g ;
