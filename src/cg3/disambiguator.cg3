@@ -1675,10 +1675,13 @@ REMOVE ("тол" N SP Prl PxSg3);
 REMOVE:NomActWhenVerbCallsForIt (Ex/V Der/NomAct N Sg Nom Indef) IF (*0 KARMAMS BARRIER CLB OR BOS OR EOS) ;
        #Мейле карми шлямо толганзо.
 
-REMOVE:SupLocWhenVerbCallsForIt SupLoc IF (NEGATE *0 FINMOTIONVERBSWITHMO BARRIER CLB OR BOS OR EOS);
+REMOVE:SupLocWhenVerbCallsForIt SupLoc IF (NEGATE *0 FINMOTIONVERBSWITHMO OR KARMAMS BARRIER CLB OR BOS OR EOS);
 #SELECT:SupLocWhenVerbCallsForIt SupLoc IF (*0 MOTIONVERBSWITHMO BARRIER CLB OR BOS OR EOS) (NEGATE 0* SupLoc BARRIER CLB OR BOS OR @C-FVP);
   #варштамонзо ды лездамо: сак варштамонзо ды лездамо тензэ.
   #макссь совицянтень ютамо тарка.
+SUBSTITUTE:KarmamsMoNotNoun (<W:0.0>) (<W:2.0>) TARGET (N Sg Nom Indef) - (Ex/V) IF (0 SupLoc) (*-1 KARMAMS + VFIN BARRIER CLB OR BOS) ;
+       #Тейтерь кармась морамо.
+       #Мейле карми шлямо толганзо.
 
 REMOVE TV IF (0 ("меремс"))(NOT 0 OCONJ) ;
 
