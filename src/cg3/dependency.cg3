@@ -426,6 +426,7 @@ LIST HALF-INTERJ = "vuoi" "gea" ;
 #!! !Syntactic tags in input to this file
 
 LIST @+FAUXV = @+FAUXV ; 	         # finite auxiliary
+LIST @+FAUXV> = @+FAUXV> ; 	         # finite auxiliary
 LIST @+FMAINV = @+FMAINV ; 	         # finite main verb
 LIST @-FADVL> = @-FADVL> @-FADVL-ela> @-FADVL-ine> ; 	         # adverbial of infinite verb outside of the predicate
 LIST @-F<ADVL = @-F<ADVL @-F<ADVL-ela @-F<ADVL-ine ; 	         # adverbial of infinite verb outside of the predicate
@@ -714,6 +715,11 @@ SUBSTITUTE:kal (@CONJ) (@CVP) TARGET (CS) (0 <kal>) ;
 # Substitute the syn-verbtags to dep-verbtags:
 SUBSTITUTE:SubFmainv=V (@+FMAINV) (@FMV) TARGET V ;
 SUBSTITUTE:SubNfmainv=V (@-FMAINV) (@IMV) TARGET V ;
+
+# myv: finite auxiliary whose UD parent (the main verb) is to the right: карматано тонавтнеме.
+# Work with it as @FAUX, keep a marker, and put @+FAUXV> back in AFTER-SECTIONS.
+# The negation verb а (also @+FAUXV>) is left out: its main verb is finite (@FMV), not @IMV.
+SUBSTITUTE:SubFauxR=V (@+FAUXV>) (@FAUX <FauxR>) TARGET V - (Neg) ;
 SUBSTITUTE:SubFaux=V (@+FAUXV) (@FAUX) TARGET V ;
 SUBSTITUTE:SubNfaux=V (@-FAUXV) (@IAUX) TARGET V ;
 
@@ -1560,6 +1566,8 @@ SUBSTITUTE (<vdic>) (*) TARGET (<vdic>) ;
 SUBSTITUTE (TV*) (*) TARGET (TV*) ;
 SUBSTITUTE (IV*) (*) TARGET (IV*) ;
 
+SUBSTITUTE:RestoreFauxR (@FAUX) (@+FAUXV>) TARGET (<FauxR>) ;
+SUBSTITUTE:RemoveFauxRMark (<FauxR>) (*) TARGET (<FauxR>) ;
 
 #!! !! __lgRemove__ removes the language tags <sma>, <sme>,  etc, before proceeding to the dep file.
 
