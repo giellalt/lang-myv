@@ -1477,6 +1477,19 @@ SETPARENT:vocCoord @VOC TO (-1 CC LINK -1 @VOC); # Per ja Kari, ......
 SETPARENT:interjToHnoun @INTERJ TO (0 HALF-INTERJ LINK *1 @HNOUN);
 SETPARENT:interjToRoot @INTERJ (NONE p (*)) TO (@0 (*));
 
+# ==== myv 2026-12-16: fallbacks for functions that otherwise leave a word without a parent (self-loop) ====
+# conjunction @CC (ды, но, а): -> the next word that is not a prenominal/preadverbial modifier (UD cc -> following conjunct)
+SETPARENT:SetCCToNextConjunct (@CC) (NONE p (*)) TO (*1 WORD - (@>N) - (@>A) - (@>ADVL) - (@>P) - (@CC) BARRIER CLB) ;
+# negation а / аволь mapped @+FAUXV>, @-FAUXV>, @NEG>: -> next main verb, else next word (UD aux:neg)
+SETPARENT:SetNegFauxToRightMv (@+FAUXV> Neg) OR (@-FAUXV> Neg) (NONE p (*)) TO (*1 (<mv>) BARRIER CLB OR VFIN) ;
+SETPARENT:SetNegToNext (@NEG>) OR (@+FAUXV> Neg) OR (@-FAUXV> Neg) (NONE p (*)) TO (1 WORD) ;
+# object without direction @OBJ, translative predicative adverbial @PRED-ADVL (примеркс): -> main verb left, else right
+SETPARENT:SetObjNoDirLeft (@OBJ) OR (@PRED-ADVL) (NONE p (*)) TO (*-1 (<mv>) BARRIER CLB OR BOS) ;
+SETPARENT:SetObjNoDirRight (@OBJ) OR (@PRED-ADVL) (NONE p (*)) TO (*1 (<mv>) BARRIER CLB OR EOS) ;
+# enclitic particles жо (@<DISC), ли (@<QST): -> previous word (UD_Erzya-JR: жо discourse, ли mark, both to the left)
+SETPARENT:SetEncliticToLeft (@<DISC) OR (@<QST) (NONE p (*)) TO (-1 WORD) ;
+##
+
 	### Jaa jaa, nåå giehtelien vij.
 	### Ja dan seammá bártni láveje nieiddatnai juoiggadit: Ovttain sániin gávnnai váimmu, voja voja voja.
 SETPARENT @SPRED TO (*1 VFIN) ; # @SPRED - there is no mainv for the spred
