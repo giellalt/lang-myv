@@ -1027,6 +1027,11 @@ SETPARENT:SetFS-NtoHum @FS-N< TO (*-1 RELHUM BARRIER @V OR Rel LINK **-1 N OR Pr
 SETPARENT:SetMVtoAUX NONVFIN TO (0 (<mv>) LINK *1 <aux> BARRIER OBJ-COMP OR ADVL-COMP OR Rel OR @CVP) ;
 SETPARENT:SetMVtoV NONVFIN TO (0 (<mv>) LINK *-1 V) ;  # infinite vfin
 	## Miehtjesne hov lægan maanide ööhpehtamme guktie {barkedh} jïh tjöönghkedh. <sma>
+##20261216
+# === dependency.cg3: right after  SETPARENT:SetMVtoV NONVFIN TO (0 (<mv>) LINK *-1 V) ;  (line 1028) ===
+# myv: infinitive complement mapped @FS-<FMAINV in functions.cg3 (бажась ... пачтямс, молемс ... кундамо): parent = nearest finite verb to the left
+SETPARENT:SetFSFmainvToLeftV (@FS-<FMAINV) TO (*-1 VFIN BARRIER CLB OR BOS) ;
+##
 SETPARENT:SetMVtoAUX NONVFIN TO (0 (<mv>) LINK *-1 <aux> BARRIER (<mv>)) ;
 SETPARENT:SetAUXtoAUX NONVFIN + <aux> TO (*-1 <aux>) ; # the parents of an infinite aux is the finite aux
 SETPARENT:SetMVToRoot @IMV + COPULAS (-1 COMMA LINK NOT *-1 <aux> BARRIER <mv>) TO (@0 (*)) ;  # leamaš 
@@ -1059,6 +1064,9 @@ SETPARENT:SetPcleToWord @PCLE TO (1 WORD);
 SETPARENT:SetPcleToWord @PCLE (NEGATE -1 CS) TO (-1 WORD);
 	#$ juktie raakte tjoeverem aelkedh vaedtsedh monnen jaevrien gåajkoe. <sma>
 	## Gávpoga poarttat eai goassege dahppojuvvo beaivet, ii ge idja šat leat.
+
+# 20261216 myv: negative particle аволь (@PCLE in functions.cg3) -> next word; must come after SetPcleToWord, since SETPARENT overwrites (UD_Erzya-JR aux:neg, 68/85 to the next word)
+SETPARENT:SetAvolToNext ("аволь" @PCLE) TO (1 WORD) ;
 
 SETPARENT:SetPcleToWord ("goh" @PCLE) TO (*-1 ConNeg OR <mv> LINK *-1 (V Neg));
 	## 
@@ -1134,7 +1142,9 @@ SETPARENT:crk_SetObjToLeftMv @<GOAL TO (*-1 @FMV BARRIER S-BOUNDARY) ;
 SETPARENT:SetAdvlToSubj @<ADVL TO (*-1 SUBJ) ;
 	## Mov mænngan båata dihte gie manneste veaksahkåbpoe. <sma>
 SETPARENT:SetAdvlToLeftMv @<ADVL TO (*-1 (<mv>) OR @HNOUN OR @SUBJ) ;
-SETPARENT:SetAdvlToLeftNeg @<ADVL TO (*-1 Neg BARRIER S-BOUNDARY OR @-FSUBJ> OR (<mv>)) ;
+SETPARENT:SetAdvlToLeftNeg @<ADVL TO (*-1 Neg - ("аволь") BARRIER S-BOUNDARY OR @-FSUBJ> OR (<mv>)) ; # myv: not to the particle аволь
+#SETPARENT:SetAdvlToLeftNeg @<ADVL TO (*-1 Neg BARRIER S-BOUNDARY OR @-FSUBJ> OR (<mv>)) ;
+
 SETPARENT:SetAdvlToRightMv @ADVL> TO (*1 (<mv>) OR @HNOUN OR @SUBJ) ;
 SETPARENT:SetAdvlToRightMv @ADVL> TO (*1 S-BOUNDARY BARRIER (<mv>) LINK *1 COMMA LINK *1 (<mv>)) ;
 ## problem:Eará guovlluin gos leat vel unnit sámit go Finnmárkkus, leamaš dákkár ákkain vel stuorát deaddu almmolaš ságastallamis. - guovlluin is not hit because of vfin ellipsis
@@ -1214,6 +1224,8 @@ SETPARENT:SetCCellipse KONJ + @CVP TO (*1 KONJ + @CVP BARRIER @V LINK *-1 @SUBJ>
 SETPARENT:SetCCToCC (CC @CVP) TO (1 CS) ;
 SETPARENT:SetKonjToFMV KONJ + @CVP TO (*1 @FMV) ;
 SETPARENT:SetKonjToV KONJ + @CVP TO (*1 VFIN OR NONVFIN BARRIER S-BOUNDARY) ;
+# myv: subordinator (@SC штобу, кода, …) -> the verb of its clause on the right
+SETPARENT:SetSCToRightV (@SC) TO (*1 VFIN OR NONVFIN BARRIER S-BOUNDARY OR CLB) ;
 SETPARENT:FMVToRoot @CVP (NONE p (*)) TO (@0 (*));
 
 ### coordinator
