@@ -3030,8 +3030,8 @@ MAP (@-FOBJ>) TARGET GENDEF IF (1 Adv) (2 VINF);
 #MAP (@-FOBJ>) TARGET GENDEF IF (1 Adv) (2 SupLoc OR VINF);
     	    #природанть: Сон лезды тенек природанть видестэ-парсте чарькодеме.
 
-MAP:GenPersWhenFollowedByDef (@N>) TARGET PronPersGen IF (1 NOUNSPDEF);
-#стявтызь cынст литературанть кинть лангс.
+MAP:GenPersWhenFollowedByDef (@>N) TARGET PronPersGen IF (1 NOUNSPDEF); # was (@N>)
+    #стявтызь cынст литературанть кинть лангс.
 
 MAP (@-FOBJ>) TARGET Gen OR NSPNomGenPx IF (1 NONFINITES);
     #мелест-бажамост нолдамонь опытсэнть
@@ -3298,13 +3298,15 @@ MAP (@>N) TARGET PTCPVIKS IF (*1 N BARRIER CLB OR EOS LINK NOT *1 VFIN BARRIER C
 
 # гайгевтизь мокшотнень ды эрзятнень творческой виест
 MAP (@>N) TARGET PLGENDEF IF (*1 PxPl3 BARRIER CLB OR EOS);#ADNOM possessor possessum
-MAP (@>N) TARGET PLGENDEF IF (*1 NONCORECASES BARRIER CLB OR EOS)
+MAP (@>N) TARGET PLGENDEF IF (*1 NONCORECASES - (Ex/N) BARRIER CLB OR EOS)
     	  	 	     (NOT *1 VFIN  BARRIER CLB OR EOS)
                              (NOT 1 SGGENDEF OR PLGENDEF);
+#MAP (@>N) TARGET PLGENDEF IF (*1 NONCORECASES BARRIER CLB OR EOS)
 
-MAP (@>N) TARGET SGGENDEF IF (*1 PxSg3 BARRIER CLB OR EOS)
+MAP (@>N) TARGET SGGENDEF IF (*1 PxSg3 - (Ex/N) BARRIER CLB OR EOS)
     	  	 	     (NOT *1 VFIN BARRIER CLB OR EOS)
 			     (NOT 1 SGGENDEF OR PLGENDEF);#2022-02-20
+#MAP (@>N) TARGET SGGENDEF IF (*1 PxSg3 BARRIER CLB OR EOS)
 
 # [[Октябрянь [ине революциянтень]] [кодгемень иень] топодеманть] тешкстамсто
 # иень топодеманть inf/verbn/agptcpMA def nsg cx:gen
