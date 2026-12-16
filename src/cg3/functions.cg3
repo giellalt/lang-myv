@@ -1395,7 +1395,7 @@ SET GerElaPx = GerElaPxSg1 | GerElaPxSg2 | GerElaPxSg3 | GerElaPxPl1 | GerElaPxP
 SET AllGerEla = GerEla | GerElaPx | InfinitiveEla ;
 
 LIST MOOD-V = Cond Conj CondConj Des Imprt Ind Opt Prec   ; #!! MOOD-V
-SET VINF = (infMS/ME cx:nom) | (infMS/ME cx:ill) | (V Inf) | (V) - (MOOD-V) | ConNeg ;#non-finite
+SET VINF = (infMS/ME cx:nom) | (infMS/ME cx:ill) | (V Inf) | (V) - MOOD-V | ConNeg ;#non-finite
 #LIST VINF = (infMS/ME cx:nom) (infMS/ME cx:ill) (V Inf);#Inf 1 and 2, ill and loc
 SET VINF1 = (infMS/ME cx:ill) | (V Inf) - (Inf Loc); # First infinitive
      #was (infMS/ME cx:nom) (infMS/ME cx:ill) (V Inf); cf SupLoc
@@ -2645,10 +2645,12 @@ MAP:DefNomWithSubsequPostp (@>P) (n def npl cx:nom) IF (1 PostpNoPX) (0* (n def 
 
 
 ##
-MAP (@<SUBJ) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*-1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR BOS) (NOT 1 PostpNoPX);
-MAP (@SUBJ>) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX);
-MAP (@<SUBJ) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*-1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR BOS) (NOT 1 PostpNoPX);
-MAP (@SUBJ>) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX);
+MAP (@<SUBJ) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*-1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR BOS)  (NOT 1 PostpNoPX) (NEGATE *0 SUBJECTCANDIDATESG3 BARRIER CLB OR BOS OR EOS) ;
+MAP (@SUBJ>) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX) (NEGATE *0 SUBJECTCANDIDATESG3 BARRIER CLB OR BOS OR EOS) ;
+ # [мезе]: Природанть эряви тонавтнемс аволь ансяк сень кис, штобу содамс, мезе тейневи природасонть.
+
+MAP (@<SUBJ) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*-1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR BOS) (NOT 1 PostpNoPX) (NEGATE *0 SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) ;
+MAP (@SUBJ>) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX) (NEGATE *0 SUBJECTCANDIDATEPL3 BARRIER CLB OR BOS OR EOS) ;
 
 MAP (@SUBJ>) TARGET ("се" pron:dem indf nsg cx:nom) IF (1 NOUNPHRASEBREAK LINK *1 ARASSg3 OR ScSg3 BARRIER CLB OR EOS);
 MAP (@SUBJ>) TARGET ("се" pron:dem indf nsg cx:nom) IF (1 ARASSg3 OR ScSg3);
@@ -2831,12 +2833,12 @@ MAP:SpredPronCopPl2 (@SPRED) TARGET NOMPREDPL12 IF (1 PronPersPl2Nom) (2 ULEMS +
 
 MAP (@COP<SUBJ) TARGET NOUNSgNomDef OR PronInterIndefSgNom IF (NEGATE *1 NONVCENTERS BARRIER CLB OR EOS)
     		       		       (*-1 NONVCENTERS BARRIER CLB OR EOS)
-				       (NOT 0* VFIN BARRIER CLB OR BOS OR EOS)
+				       (NEGATE 0* VFIN BARRIER CLB OR BOS OR EOS)
 				       (NOT 1 PostpNoPX);
 
 MAP (@COPSUBJ>) TARGET NOUNSgNomDef OR PronInterIndefSgNom IF (NEGATE *-1 NONVCENTERS BARRIER CLB OR BOS)
                                        (*1 NONVCENTERS BARRIER CLB OR EOS)
-				       (NOT 0* VFIN BARRIER CLB OR BOS OR EOS)
+				       (NEGATE 0* VFIN BARRIER CLB OR BOS OR EOS)
 				       (NOT 1 PostpNoPX);
    # Мастор лангсо мезе сех шуткав?
 
@@ -3172,6 +3174,13 @@ MAP (@>N) TARGET NumSgNomIndef IF (1 CLB)
                                  (2 @>N);
 MAP (@>N) TARGET NumPlNomIndef IF (1 CLB)
                                  (2 @>N);
+
+##
+# myv: personal pronoun Gen after a finite verb and before эсь is the object (нолды сонзэ эсь лезэс), not a possessor
+MAP:PronGenObjBeforeEsj (@<OBJ) TARGET PronPersGen IF (-1 VFIN) (1 ("эсь")) ;
+# myv: … and when nothing nominal follows (нолды сонзэ.), the verb still needs its object
+MAP:PronGenObjNoNP (@<OBJ) TARGET PronPersGen IF (-1 VFIN) (1 CLB OR EOS OR Adv OR CC OR VFIN OR VINF) ;
+# (ESJ = ("эсь" Det Refl) did not block @>N because эсь is analysed here as A Sg Nom Indef.)
 
 #
 MAP (@>N) TARGET PronPersSg1Gen IF (NOT 1 PostpNoPX OR ESJ)
@@ -4217,10 +4226,6 @@ MAP (@ADVL>) TARGET Dat IF (*1 @+FMAINV OR @SPRED BARRIER CLB OR BOS OR EOS);
 MAP (@<ADVL) TARGET Dat IF (*-1 @+FMAINV OR @SPRED BARRIER CLB OR BOS OR EOS);#2025-01-03
 
 ##
-MAP (@<SUBJ) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*-1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR BOS) (NOT 1 PostpNoPX);
-MAP (@SUBJ>) TARGET MEZEJAKSgNomIndef OR MEZESgNomIndef IF (*1 ARASSg3 OR IVFiniteSg3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX);
-MAP (@<SUBJ) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*-1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR BOS) (NOT 1 PostpNoPX);
-MAP (@SUBJ>) TARGET PronInterIndefPlNom OR MEZEJAKPlNomIndef OR MEZEPlNomIndef IF (*1 ARASPl3 OR IVFinitePl3 BARRIER CLB OR EOS) (NOT 1 PostpNoPX);
 
 MAP (@-FOBJ>) TARGET MEZESgNomIndef IF (*1 @-FMAINV BARRIER CLB OR BOS)
     	     	    	    	       (NOT *0 @+FMAINV OR @SPRED BARRIER CLB OR BOS OR EOS);
@@ -4787,7 +4792,16 @@ SUBSTITUTE:VerblessHead (@>N) (@HNOUN) TARGET (N Sg Nom Indef) IF (-1 BOS) (*1 (
 SUBSTITUTE:VerblessGenOfRelat (@OBJ) (@>N) TARGET (N Gen) IF (1 (N Relat) + (@<ADVL)) ;
     #Суранть: @OBJ -> @>N (complement of лангсо)
 
+# 2026-12-15 --- Initials before a name: К. Г. Абрамов, М. Е. Евсевьев. 'Initial' = N ABBR whose word form is one capital letter and a dot.
+# The initials modify the surname here (@>N); the UD converter makes the first initial the head (flat:name), as in UD_Erzya-JR and UD_North_Sami.
+LIST INITIAL-WF = ("<[А-ЯЁA-Z]\\.>"r) ;
+SET INITIAL = (N ABBR) + INITIAL-WF ;
+MAP:InitialBeforeName (@>N) TARGET INITIAL IF (*1 (N Prop) BARRIER (*) - INITIAL) ;
+# Surname first, as in lists: Абрамов К. Г., Васильев Л. Г. — the initials follow the name (@N<, UD flat:name).
+MAP:InitialAfterName (@N<) TARGET INITIAL IF (*-1 (N Prop) BARRIER (*) - INITIAL) (NEGATE *1 (N Prop) BARRIER (*) - INITIAL) ;
 
+MAP:AvolNegPcle (@PCLE) TARGET ("аволь" Pcle Neg) ;
+ #2026-12-16 «Природанть эряви тонавтнемс аволь ансяк сень кис, штобу содамс, мезе тейневи природасонть.»
 
 ###############################################################################
 #
