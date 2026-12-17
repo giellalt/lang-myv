@@ -484,7 +484,7 @@ LIST Sem/Kin = Sem/Kin sem_kin ;
 LIST Sem/Ant = Sem/Ant ;
 LIST sem_inanim = Sem/Inanim sem_inanim;
 LIST ANT = Sem/Ant Sem/Ant_Fem Sem/Ant_Mal ;
-LIST SUR = Sem/Sur_Mal Sem/Sur_Fem ;
+LIST SUR = Sem/Sur_Mal Sem/Sur_Fem Sur Sem/Sur;
 LIST Fem = Fem ;
 LIST Mal = Mal ;
 LIST Ani = Ani Sem/Kin Hum Fem Mal Sur Sem/Hum Sem/Divinity ;
@@ -1449,6 +1449,20 @@ REMOVE V IF (0 ("кодамо" A Interr Sg Nom Indef)) (1 N);
 REMOVE:NoMart ("март") IF (0 SgGenPossessum OR PlGenPossessum OR SgNomPossessum OR PlNomPossessum );
 #This is too robust
  #мезе мартот
+
+## tested 2026-12-16: валске мартонь / валске мартонсенть now get марто Der/MWN and валске N;
+## only these 2 gold sentences change; gold UAS 0.5206 -> 0.5207
+# myv 2026-12-16: X марто-нь/-нсе- = postpositional modifier (валске мартонь, валске мартонсенть):
+# a preceding noun or genitive pronoun is the complement of марто, so drop the noun март
+REMOVE:NoMartAfterComplement ("март") IF (0 ("марто" Der/MWN)) (-1 (N Nom Indef) OR (N Gen) OR (Pron Gen)) ;
+SELECT:NounBeforeMartoDer (N Nom Indef) IF (0 (Adv)) (1 ("марто" Der/MWN)) ;
+
+
+
+# myv 2026-12-17: a lative in -ов/-ев/-ёв (Гром > Громов) is weighted well below a nominative name reading of the same form
+# (Громов ульнесь командир). Not removed, so a context rule can still select the lative.
+SUBSTITUTE:SurnameOverLative0 (<W:0.0>) (<W:2.0>) TARGET (N Prop Lat) IF (0 ("<.*[оеё]в>"r)) (0 (N Prop Sg Nom)) ;
+SUBSTITUTE:SurnameOverLative1 (<W:1.0>) (<W:2.0>) TARGET (N Prop Lat) IF (0 ("<.*[оеё]в>"r)) (0 (N Prop Sg Nom)) ;
 
 #REMOVE:NoPoWhenNotPrecedeeByNMNAndNoPx Po OR Adp IF (NOT -1 POSTPCOMPLEMENTTARGET) (0 PostpNoPX OR Adv);
 REMOVE:NoPoWhenNotPrecedeeByNMNAndNoPx Adv IF (-1 POSTPCOMPLEMENTTARGET) (0 PostpNoPX) (0 Po OR Adp);
