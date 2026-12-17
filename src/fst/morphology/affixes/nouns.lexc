@@ -784,7 +784,7 @@ LEXICON N_BZH
 !+Use/SpellNoSugg: N_OSH ;
 LEXICON N_OSH
 @P.POS.N@+Err/Orth-old1:@P.POS.N@ INE_INDEF/PX_ne ;
-@P.POS.N@:@P.POS.N@ N_KUDO-Derivation ;
+@P.POS.N@:@P.POS.N@ N_BL-Derivation ;
 @P.POS.N@:@P.POS.N@  NMN_DEF_SG_DECLENSION ;
 @P.POS.N@+Use/NG+Use/SpellNoSugg:@P.POS.N@  NMN_DEF_PL_DECLENSION ;
 @P.POS.N@:@P.POS.N@^H  NMN_DEF_PL_DECLENSION ;
@@ -827,7 +827,7 @@ LEXICON N_FCH
  N_FSH ;
 LEXICON N_FSH
 @P.POS.N@+Err/Orth-old1:@P.POS.N@ INE_INDEF/PX_ne ;
-@P.POS.N@:@P.POS.N@{frontSoft} N_KUDO-Derivation ;
+@P.POS.N@:@P.POS.N@{frontSoft} N_BL-Derivation ;
 @P.POS.N@:@P.POS.N@{frontSoft}  NMN_DEF_SG_DECLENSION ;
 @P.POS.N@+Use/NG+Use/SpellNoSugg:@P.POS.N@{frontSoft}  NMN_DEF_PL_DECLENSION ;
 @P.POS.N@:@P.POS.N@^H  NMN_DEF_PL_DECLENSION ;
@@ -1133,7 +1133,7 @@ LEXICON N_NomAg_cja
 LEXICON N_NomAg_cja-PL
  N_KUDO-PL ;
 LEXICON N_KUDO-PL
-@P.POS.N@:@P.POS.N@ N_KUDO-Derivation ;
+@P.POS.N@:@P.POS.N@ N_BL-Derivation ;
 @P.POS.N@:@P.POS.N@ NMN_DEF_PL_DECLENSION ;
 @P.POS.N@:@P.POS.N@ _KUDO-Indef-Declension-PL ;
 @P.POS.N@:@P.POS.N@ N_KUDO-Poss-Declension-CX-PL ;
@@ -1147,7 +1147,7 @@ LEXICON N_AVIDEM
 LEXICON NMN_KAL
 NMN_BL ;
 LEXICON NMN_BL
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
  N_BL-Def-Declension ;
  _KAL-Indef-Declension ;
  N_BL-Poss-Declension-CX ;
@@ -1158,7 +1158,7 @@ LEXICON NMN_BN !!= * @CODE@ сан:сан
 +Err/Orth-pre1880:^CnsRM%>тнэ NMN_DEF_PL_DECLENSION_CASES ;
 @U.DECL-NX.PL@@U.CX.NOM@@U.DECL-DX.INDEF@+Pl+Nom+Indef+Err/Orth-pre1880:@U.DECL-NX.PL@@U.CX.NOM@@U.DECL-DX.INDEF@^CnsRM%>т _KIT-NomPl-Conjugation ;
 @U.DECL-NX.PL@@U.CX.NOM@@U.DECL-DX.INDEF@+Err/Orth-pre1880:@U.DECL-NX.PL@@U.CX.NOM@@U.DECL-DX.INDEF@^CnsRM%>т NounEnd_K ;
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
  N_BL-Def-Declension ;
  _KAL-Indef-Declension ;
  N_BL-Poss-Declension-CX ;
@@ -1215,21 +1215,21 @@ LEXICON NMN_JORK !Back with hard Cons before neutral Cons
 LEXICON NMN_KIT
  NMN_FT ;
 LEXICON NMN_FT
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
 !2013-03-15!+Use/NG+Err/Orth+Orth/PhonInfl:%>TLoss NMN_DEF_PL_DECLENSION ;
  N_FT-Def-Declension ;
  _KIT-Indef-Declension ;
  N_BL-Poss-Declension-CX ;
 
 LEXICON NMN_BT
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
 !2013-03-15!+Use/NG+Err/Orth+Orth/PhonInfl:%>TLoss NMN_DEF_PL_DECLENSION ;
  N_FT-Def-Declension ;
  _KIT-Indef-Declension ;
  N_BL-Poss-Declension-CX ;
 
 LEXICON NMN_ALJT
-: N_KUDO-Derivation ;
+: N_BL-Derivation ;
 : N_FT-Def-Declension ;
 : _KIT-Indef-Declension ;
 : N_BL-Poss-Declension-CX ;
@@ -1237,7 +1237,7 @@ LEXICON NMN_ALJT
 
 
 LEXICON NMN_GAJT1
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
 !2013-03-15!+Use/NG+Err/Orth+Orth/PhonInfl:%>TLoss NMN_DEF_PL_DECLENSION ;
  N_FT-Def-Declension ;!2022-01-02 should there be a distinction KIT vs GAJT1
  _KIT-Indef-Declension ;!2022-01-02 should there be a distinction KIT vs GAJT1
@@ -1639,7 +1639,7 @@ LEXICON N_KLASS-Derivation !! consider pointing to N_BL-Derivation
 
 
 LEXICON N_OSH-Derivation !!consider pointing to N_BL-Derivation
- N_KUDO-Derivation ;
+ N_BL-Derivation ;
 +SP+Ela+Indef+Use/NG+Der+Der/MWN+N:%>{оеэØ}%>ст{оэØ} N2_DEF_DECLENSION_KUDO ;
 +SP+Ine+Indef+Use/NG+Der+Der/MWN+N:%>{оеэØ}%>с{оэØ} N2_DEF_DECLENSION_KUDO ;
 +SP+Ela+PxSg3+Use/NG+Der+Der/MWN+N:%>{оеэØ}%>ст{оэØ}%>нз{оэØ} N2_DEF_DECLENSION_KUDO ;
