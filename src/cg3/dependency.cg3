@@ -1577,6 +1577,20 @@ SETPARENT:LEFT LEFT TO (1 VFIN) ;
 SETPARENT:missingToRoot @X (NONE p (*)) TO (@0 (*));
 #SETPARENT:X (@X) TO (-1 (*)) ; #Hva skal vi gjøre med X?
 
+## (not in AFTER-SECTIONS: it does not fire there; not earlier: SetModToN @>N TO (*1 N) overwrites it)
+# myv 2026-12-16: first part of a split се-derivation (коридорсон|сесь) -> the pronoun part.
+# Last in SECTION, so the general @>N rules (SetModToN etc.) do not overwrite it.
+SETPARENT:MwtDerSjeToPron (MWT/1) TO (1 (MWT/2)) ;
+
+# 2026-12-17 genitive+Px objects (functions.cg3 GenPxObjR/L) -> the verb form the function rule found: a finite verb with
+# object agreement, an infinitive, connegative or converb (these have no <mv>, so the general object rules miss them).
+# Last in the main SECTION, so the general object rules do not overwrite it.
+LIST GENPX = (N Gen PxSg1) (N Gen PxSg2) (N Gen PxSg3) (N Gen PxPl1) (N Gen PxPl2) (N Gen PxPl3) ;
+LIST OCTAG = OcSg1 OcSg2 OcSg3 OcPl1 OcPl2 OcPl3 ;
+SET GENPXHOST = (V Ind) + OCTAG | (V Imprt) + OCTAG | (V Cond) + OCTAG | (V Inf) | (V ConNeg) | (V ConNegII) | (V Ger) ;
+SETPARENT:GenPxObjToHostL (@<OBJ) + GENPX TO (*-1 GENPXHOST BARRIER CLB OR (CC)) ;
+SETPARENT:GenPxObjToHostR (@OBJ>) + GENPX TO (*1 GENPXHOST BARRIER CLB OR (CC)) ;
+
 AFTER-SECTIONS
 SETPARENT:tomissingVerb (@ADVL) TO (*1 @X) ;
 SETPARENT:tomissingVerb (@ADVL) TO (*-1 @X) ;
